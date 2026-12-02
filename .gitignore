@@ -1,0 +1,14 @@
+# Private presenter materials
+/presenter/
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Local editor settings
+/.nova/
+
+# Local environment files
+.env
+.env.*

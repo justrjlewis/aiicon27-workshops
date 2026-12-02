@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RJ’s Interactive Workshop Sidecar · Put Google Workspace to Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* RJ Lewis Digital RTW 2025 Palette */
+    :root {
+      --downriver-federal-blue: #09154d;
+      --purple-heart-iris: #5e48d3;
+      --selago: #eceaf8;
+      --tory-blue-lapis-lazuli: #12598f;
+      --vermilion-coquelicot: #fe4404;
+      --sea-pink-light-coral: #eb8a90;
+      --hibiscus-red-violet: #b52675;
+      --guardsman-red: #b60000;
+      --new-york-pink: #da797f;
+      --stiletto: #99383e;
+      --jazzberry-jam: #a81968;
+      --mamba: #8d8192;
+      --scarpa-flow: #5c4d62;
+      --bianca: #fefaf1;
+      --soapstone: #fffdf8;
+      --lavender-gray: #bcb9d0;
+
+      --font-heading: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Montreux Classic", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bianca);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .step-heading, .intro-title, .workshop-name, .bp-kicker, .kit-name {
+      font-family: var(--font-heading);
+    }
+
+    .editorial-page {
+      width: 100%;
+      max-width: 780px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .editorial-page {
+        padding: 0 36px;
+      }
+    }
+
+    .intro-cover {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 60px;
+      max-width: 620px;
+    }
+
+    .doodle-cloud {
+      width: 76px;
+      height: auto;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion-coquelicot);
+      margin-bottom: 12px;
+    }
+
+    .intro-title {
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .intro-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 18px;
+      color: var(--purple-heart-iris);
+    }
+
+    .intro-rule {
+      width: 64px;
+      height: 3px;
+      background: var(--downriver-federal-blue);
+      margin: 0 0 20px;
+    }
+
+    .intro-sub {
+      font-size: 17px;
+      color: var(--scarpa-flow);
+      margin: 0 0 30px;
+      line-height: 1.55;
+    }
+
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(254, 250, 241, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--downriver-federal-blue);
+      padding: 14px 0 12px;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .workshop-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--downriver-federal-blue);
+    }
+
+    .masthead-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--downriver-federal-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .text-link-btn:hover {
+      color: var(--vermilion-coquelicot);
+    }
+
+    .chapter-rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .chapter-steps {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .chap-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      min-width: 31px;
+      height: 30px;
+      padding: 0 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mamba);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chap-btn.visited {
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+    }
+
+    .chap-btn.active {
+      color: var(--downriver-federal-blue);
+      font-weight: 700;
+    }
+
+    .chap-ring {
+      position: absolute;
+      inset: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      pointer-events: none;
+    }
+
+    .active-scenario-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--scarpa-flow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 175px;
+      cursor: pointer;
+    }
+
+    .signpost-strip {
+      border-bottom: 1px solid var(--lavender-gray);
+      padding: 11px 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .signpost-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .sp-item {
+        flex-direction: column;
+        gap: 1px;
+      }
+    }
+
+    .sp-item {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .sp-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+    }
+
+    .sp-val {
+      color: var(--downriver-federal-blue);
+      font-weight: 500;
+    }
+
+    .content-flow {
+      flex: 1;
+      padding: 24px 0 110px;
+    }
+
+    .hook-line {
+      margin: 0 0 22px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--scarpa-flow);
+      line-height: 1.5;
+    }
+
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion-coquelicot);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step-heading {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 31px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--downriver-federal-blue);
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--lavender-gray);
+      margin: 26px 0;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+      margin: 22px 0 6px;
+      display: block;
+    }
+
+    .eyebrow-sub {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+      margin: 0 0 14px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--downriver-federal-blue);
+    }
+
+    ul.editorial-list, ol.editorial-list {
+      margin: 8px 0 18px;
+      padding-left: 20px;
+      color: var(--downriver-federal-blue);
+    }
+
+    ul.editorial-list li, ol.editorial-list li {
+      margin-bottom: 7px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    @media (min-width: 640px) {
+      .scenario-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .scenario-tile {
+      text-align: left;
+      width: 100%;
+      background: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .scenario-tile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+    }
+
+    .scenario-tile.selected {
+      background: var(--selago);
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+      transform: translate(-2px, -2px);
+    }
+
+    .tile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .tile-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .tile-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple-heart-iris);
+      text-transform: uppercase;
+    }
+
+    .tile-desc {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+      line-height: 1.45;
+    }
+
+    /* 5-Application Grid (responsive auto-fit so all 5 cards balance cleanly without an isolated 5th card) */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .tab-badge {
+      display: block;
+      text-decoration: none;
+      background: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .tab-badge:hover {
+      background: var(--selago);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 3px 3px 0 var(--downriver-federal-blue);
+    }
+
+    .tab-badge:focus-visible {
+      outline: 2px solid var(--purple-heart-iris);
+      outline-offset: 3px;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--vermilion-coquelicot);
+      display: block;
+    }
+
+    .tab-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--downriver-federal-blue);
+      display: block;
+      margin-top: 2px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .tab-job {
+      font-size: 12px;
+      color: var(--scarpa-flow);
+      display: block;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Account-Access Note & Compact Vocabulary Key */
+    .account-access-note {
+      background: var(--soapstone);
+      border-left: 3px solid var(--tory-blue-lapis-lazuli);
+      border-top: 1px solid var(--lavender-gray);
+      border-right: 1px solid var(--lavender-gray);
+      border-bottom: 1px solid var(--lavender-gray);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      margin: 12px 0 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--downriver-federal-blue);
+    }
+
+    .account-access-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--downriver-federal-blue);
+      margin: 0 0 4px;
+    }
+
+    .vocab-key {
+      border-top: 1px solid var(--lavender-gray);
+      border-bottom: 1px solid var(--lavender-gray);
+      padding: 12px 0;
+      margin: 16px 0 20px;
+    }
+
+    .vocab-key-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--downriver-federal-blue);
+      margin: 0 0 8px;
+    }
+
+    .vocab-key-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (min-width: 640px) {
+      .vocab-key-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 18px;
+      }
+    }
+
+    .vocab-key-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--downriver-federal-blue);
+    }
+
+    .vocab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .vocab-badge svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .vocab-badge.yt { color: var(--vermilion-coquelicot); }
+    .vocab-badge.wg { color: var(--purple-heart-iris); }
+    .vocab-badge.cc { color: var(--tory-blue-lapis-lazuli); }
+    .vocab-badge.fl { color: var(--scarpa-flow); }
+
+    /* Dedicated Sample Kit Component (scoped to .kit-selector, driven by selected pathway) */
+    .kit-selector {
+      --iris: #5e48d3;
+      --navy: #09154d;
+      --selago: #eceaf8;
+      --muted: #5c4d62;
+      --line: #bcb9d0;
+      max-width: 760px;
+      margin: 12px 0 18px;
+      padding: 16px;
+      border: 1.5px solid var(--navy);
+      border-radius: 14px;
+      background: #fffdf8;
+      box-shadow: 4px 4px 0 var(--navy);
+      box-sizing: border-box;
+    }
+
+    .kit-selector .kit-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 14px;
+      padding: 4px 0;
+      align-items: start;
+    }
+
+    .kit-selector .kit-icon {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: var(--selago);
+      color: var(--iris);
+    }
+
+    .kit-selector .kit-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .kit-selector .kit-name {
+      font-family: 'Fira Sans', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 2px 0 5px;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    .kit-selector .kit-lane {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.035em;
+      margin: 0 0 6px;
+    }
+
+    .kit-selector .kit-description {
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0 0 12px;
+      color: var(--navy);
+    }
+
+    .kit-selector .kit-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid var(--navy);
+      background: var(--iris);
+      color: #fffdf8;
+      font-family: 'Fira Sans', system-ui, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--navy);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .kit-selector .kit-download-btn:hover {
+      background: var(--vermilion-coquelicot);
+    }
+
+    .kit-selector .kit-download-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1.5px 1.5px 0 var(--navy);
+    }
+
+    .kit-selector .kit-download-btn:focus-visible {
+      outline: 2px solid var(--iris);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .kit-selector .kit-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .kit-selector .kit-icon {
+        width: 44px;
+        height: 44px;
+      }
+      .kit-selector .kit-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      .kit-selector .kit-name {
+        font-size: 17px;
+      }
+      .kit-selector .kit-description {
+        font-size: 14px;
+      }
+    }
+
+    /* Consistent Instructional Language & Visual Treatments */
+    .instr-your-turn {
+      margin: 18px 0 20px;
+      padding: 2px 0 4px;
+    }
+
+    .instr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .instr-label svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .instr-label.your-turn {
+      color: var(--vermilion-coquelicot);
+    }
+
+    .instr-label.check-capture {
+      color: var(--tory-blue-lapis-lazuli);
+    }
+
+    .instr-label.for-later {
+      color: var(--scarpa-flow);
+    }
+
+    .instr-your-turn-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      margin: 6px 0 6px;
+      line-height: 1.35;
+    }
+
+    .instr-your-turn-copy {
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--downriver-federal-blue);
+      margin: 0;
+    }
+
+    .instr-check-capture {
+      margin: 22px 0 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--lavender-gray);
+    }
+
+    .instr-check-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      margin: 6px 0 6px;
+      line-height: 1.35;
+    }
+
+    .instr-check-prompt {
+      font-size: 14.5px;
+      color: var(--scarpa-flow);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .instr-for-later {
+      margin: 22px 0 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--selago);
+      border: 1px solid var(--lavender-gray);
+      color: var(--scarpa-flow);
+    }
+
+    .instr-for-later-copy {
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--scarpa-flow);
+      margin: 6px 0 4px;
+    }
+
+    .instr-for-later-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--scarpa-flow);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .instr-for-later details {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--scarpa-flow);
+    }
+
+    .instr-for-later summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--purple-heart-iris);
+      list-style: none;
+    }
+
+    .instr-for-later summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .instr-for-later details > div {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--lavender-gray);
+      line-height: 1.5;
+    }
+
+    .field-block {
+      margin-top: 16px;
+    }
+
+    .field-question {
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-row {
+      min-height: 46px;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--lavender-gray);
+      background: var(--soapstone);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--downriver-federal-blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.12s ease;
+    }
+
+    .choice-row:hover {
+      border-color: var(--downriver-federal-blue);
+    }
+
+    .choice-row.active {
+      border-color: var(--downriver-federal-blue);
+      background: var(--selago);
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--downriver-federal-blue);
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--downriver-federal-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-row.active .radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion-coquelicot);
+    }
+
+    .editorial-input, .editorial-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: var(--font-body);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+    }
+
+    .editorial-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .editorial-textarea.compact {
+      min-height: 68px;
+    }
+
+    .editorial-input:focus, .editorial-textarea:focus {
+      outline: none;
+      box-shadow: 3px 3px 0 var(--purple-heart-iris);
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .two-col-inputs {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .dialogue-thread {
+      border-left: 2.5px solid var(--downriver-federal-blue);
+      padding-left: 16px;
+      margin: 20px 0;
+    }
+
+    .contrast-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 18px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--lavender-gray);
+      border-bottom: 1px solid var(--lavender-gray);
+    }
+
+    @media (min-width: 640px) {
+      .contrast-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .contrast-col-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-heart-iris);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .rhythm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--scarpa-flow);
+    }
+
+    .rhythm-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--lavender-gray);
+      border-radius: 6px;
+      background: var(--soapstone);
+    }
+
+    .rhythm-pill.is-now {
+      border-color: var(--vermilion-coquelicot);
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+      background: #fff4ef;
+    }
+
+    /* Tactile Index-Card Prompt Slip (WORK WITH GEMINI) */
+    .prompt-slip {
+      background: var(--soapstone);
+      border: 2px solid var(--purple-heart-iris);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 var(--downriver-federal-blue);
+      margin: 14px 0 18px;
+      overflow: hidden;
+    }
+
+    .prompt-slip.powerup {
+      box-shadow: 5px 5px 0 var(--purple-heart-iris);
+    }
+
+    .slip-topbar {
+      background: var(--selago);
+      border-bottom: 1.5px solid var(--purple-heart-iris);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+    }
+
+    .slip-tag svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: var(--purple-heart-iris);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .slip-guide {
+      padding: 11px 16px 4px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--downriver-federal-blue);
+    }
+
+    .slip-copy-btn {
+      background: var(--vermilion-coquelicot);
+      color: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slip-copy-btn.secondary {
+      background: var(--purple-heart-iris);
+    }
+
+    .slip-copy-btn:hover {
+      opacity: 0.92;
+    }
+
+    .slip-body {
+      padding: 12px 16px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--downriver-federal-blue);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .storage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .storage-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--lavender-gray);
+      border-radius: 8px;
+      background: var(--soapstone);
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--downriver-federal-blue);
+    }
+
+    .check-row.checked {
+      border-color: var(--tory-blue-lapis-lazuli);
+      background: var(--selago);
+      font-weight: 700;
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--tory-blue-lapis-lazuli);
+      margin: 0;
+    }
+
+    .callout-note {
+      background: var(--selago);
+      border: 1px solid rgba(94, 72, 211, 0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 14.5px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .callout-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+    }
+
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    table.editorial-table th {
+      font-family: var(--font-heading);
+      background: var(--selago);
+      padding: 10px 13px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      border-bottom: 1.5px solid var(--downriver-federal-blue);
+    }
+
+    table.editorial-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--lavender-gray);
+      vertical-align: top;
+      background: var(--soapstone);
+    }
+
+    table.editorial-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .format-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 18px;
+    }
+
+    .fmt-choice {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--lavender-gray);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .fmt-choice.active {
+      border-color: var(--downriver-federal-blue);
+      background: var(--selago);
+      box-shadow: 3px 3px 0 var(--downriver-federal-blue);
+    }
+
+    .plan-sheet {
+      background: var(--soapstone);
+      border: 2px solid var(--downriver-federal-blue);
+      border-radius: 10px;
+      box-shadow: 6px 6px 0 var(--downriver-federal-blue);
+      padding: 22px 20px;
+      margin-top: 12px;
+    }
+
+    .bp-header {
+      border-bottom: 2px solid var(--downriver-federal-blue);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bp-kicker {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--downriver-federal-blue);
+    }
+
+    .bp-sub {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+    }
+
+    .bp-sec {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--lavender-gray);
+    }
+
+    .bp-sec:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .bp-sec-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-heart-iris);
+      margin-bottom: 7px;
+    }
+
+    .tree-block {
+      background: var(--bianca);
+      border: 1px solid var(--lavender-gray);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      margin-top: 6px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .bp-footer {
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mamba);
+      text-align: center;
+    }
+
+    .bp-footer a {
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .bp-footer a:hover {
+      color: var(--vermilion-coquelicot);
+    }
+
+    .primary-cta {
+      min-height: 48px;
+      border-radius: 9px;
+      border: 2px solid var(--downriver-federal-blue);
+      background: var(--vermilion-coquelicot);
+      color: var(--soapstone);
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 11px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+      transition: transform 0.1s ease;
+    }
+
+    .primary-cta:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--downriver-federal-blue);
+    }
+
+    .secondary-cta {
+      min-height: 48px;
+      border-radius: 9px;
+      border: 2px solid var(--downriver-federal-blue);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 11px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cta-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .cta-pair {
+        flex-direction: row;
+      }
+      .cta-pair > button {
+        flex: 1;
+      }
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(254, 250, 241, 0.96);
+      backdrop-filter: blur(6px);
+      border-top: 2px solid var(--downriver-federal-blue);
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .bottom-inner {
+        padding: 10px 36px;
+      }
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 9px 18px;
+    }
+
+    .nav-back {
+      background: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      color: var(--downriver-federal-blue);
+    }
+
+    .nav-next {
+      background: var(--downriver-federal-blue);
+      border: 1.5px solid var(--downriver-federal-blue);
+      color: var(--soapstone);
+      margin-left: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--downriver-federal-blue);
+      color: var(--soapstone);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="editorial-page" id="appShell"></div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const STORAGE_KEY = "aiicon_ws2_editorial_v8";
+    const LEGACY_V7_KEY = "aiicon_ws2_editorial_v7";
+
+    /* Shared 5-Application Configuration (Single Source of Truth) */
+    const WORKSPACE_APPS = [
+      {
+        tab: "01",
+        name: "Gemini",
+        url: "https://gemini.google.com/",
+        description: "Prompts & analysis"
+      },
+      {
+        tab: "02",
+        name: "Google Drive",
+        url: "https://drive.google.com/",
+        description: "Folders & sample files"
+      },
+      {
+        tab: "03",
+        name: "Google Sheets",
+        url: "https://sheets.google.com/",
+        description: "Trackers & records"
+      },
+      {
+        tab: "04",
+        name: "Google Apps Script",
+        url: "https://script.google.com/",
+        description: "Scripts & scheduled tasks"
+      },
+      {
+        tab: "05",
+        name: "Google Workspace Studio",
+        url: "https://studio.workspace.google.com/",
+        description: "Visual workflows & AI automation"
+      }
+    ];
+
+    /* Consistent Inline SVG Icons for Visual Treatments */
+    const INSTR_ICONS = {
+      cursor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 7.5 17 2.8-6.7L21 11.5z"/><path d="m14.3 14.3 5.7 5.7"/></svg>',
+      sparkles: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/><path d="M5 16l.7 1.3L7 18l-1.3.7L5 20l-.7-1.3L3 18l1.3-.7z"/></svg>',
+      clipboardCheck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9.5 14 2 2 3.5-4"/></svg>',
+      bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>'
+    };
+
+    /* A. YOUR TURN — direct action in participant's own Google Workspace */
+    function renderYourTurn({ label, title, bodyHtml }) {
+      return `
+        <section class="instr-your-turn" aria-label="${escapeHtml(label)}">
+          <div class="instr-label your-turn">${INSTR_ICONS.cursor}<span>${escapeHtml(label)}</span></div>
+          ${title ? `<h2 class="instr-your-turn-title">${escapeHtml(title)}</h2>` : ""}
+          <div class="instr-your-turn-copy">${bodyHtml}</div>
+        </section>
+      `;
+    }
+
+    /* B. WORK WITH GEMINI — tactile prompt-slip with Iris/Selago styling */
+    function renderWorkWithGemini({ label, guideHtml, promptText, copyBtnId = "copyPromptBtn", btnLabel = "Copy Prompt ↗", secondary = false }) {
+      return `
+        <div class="prompt-slip ${secondary ? "powerup" : ""}">
+          <div class="slip-topbar">
+            <span class="slip-tag">${INSTR_ICONS.sparkles}<span>${escapeHtml(label)}</span></span>
+            <button type="button" class="slip-copy-btn ${secondary ? "secondary" : ""}" id="${escapeHtml(copyBtnId)}">${escapeHtml(btnLabel)}</button>
+          </div>
+          ${guideHtml ? `<div class="slip-guide">${guideHtml}</div>` : ""}
+          <div class="slip-body">${escapeHtml(promptText)}</div>
+        </div>
+      `;
+    }
+
+    /* C. CHECK & CAPTURE — Lapis Lazuli review, verification & retention */
+    function renderCheckAndCapture({ label = "CHECK & CAPTURE", title, promptText, innerHtml }) {
+      return `
+        <section class="instr-check-capture" aria-label="${escapeHtml(label)}">
+          <div class="instr-label check-capture">${INSTR_ICONS.clipboardCheck}<span>${escapeHtml(label)}</span></div>
+          ${title ? `<h2 class="instr-check-title">${escapeHtml(title)}</h2>` : ""}
+          ${promptText ? `<p class="instr-check-prompt">${promptText}</p>` : ""}
+          ${innerHtml}
+        </section>
+      `;
+    }
+
+    /* D. FOR LATER — subordinate future implementation / automation note */
+    function renderForLater({ label = "FOR LATER · IMPLEMENTATION NOTE", bodyHtml, detailSummary, detailHtml }) {
+      const expandable = detailHtml
+        ? `<details><summary>${escapeHtml(detailSummary || "Optional future automation details")}</summary><div>${detailHtml}</div></details>`
+        : "";
+      return `
+        <aside class="instr-for-later" aria-label="${escapeHtml(label)}">
+          <div class="instr-label for-later">${INSTR_ICONS.bookmark}<span>${escapeHtml(label)}</span></div>
+          <p class="instr-for-later-copy">${bodyHtml}</p>
+          <span class="instr-for-later-tag">Keep this for later.</span>
+          ${expandable}
+        </aside>
+      `;
+    }
+
+    /* Dedicated Sample Kit Component — driven solely by selected pathway */
+    const SAMPLE_KITS = {
+      pickup: {
+        id: "pickup",
+        businessName: "Butter & Bloom",
+        lane: "01 · LOCAL PICKUP",
+        description: "A neighborhood bakery offering custom cakes, counter orders, and scheduled pickup windows.",
+        zipHref: "kits/pickup-sample-kit.zip",
+        ariaLabel: "Download Butter & Bloom sample kit",
+        iconSvg: '<svg viewBox="0 0 24 24"><path d="M4 13h16v8H4zM2 21h20M4 16c2 2 4 2 6 0 2 2 4 2 6 0 2 2 3 2 4 0M7 13V8m5 5V8m5 5V8M7 4v1m5-1v1m5-1v1"/></svg>'
+      },
+      delivery: {
+        id: "delivery",
+        businessName: "Fresh Route Kitchen",
+        lane: "02 · LOCAL DELIVERY",
+        description: "A prepared meal service coordinating scheduled local deliveries and drop-off updates.",
+        zipHref: "kits/delivery-sample-kit.zip",
+        ariaLabel: "Download Fresh Route Kitchen sample kit",
+        iconSvg: '<svg viewBox="0 0 24 24"><path d="M2 5h13v13H2zM15 9h4l3 4v5h-7"/><circle cx="6" cy="18" r="2.5" fill="#eceaf8"/><circle cx="18" cy="18" r="2.5" fill="#eceaf8"/></svg>'
+      },
+      service: {
+        id: "service",
+        businessName: "ClearPath Pest Solutions",
+        lane: "03 · ON-SITE SERVICE",
+        description: "A residential pest control business managing recurring property visits and service records.",
+        zipHref: "kits/service-sample-kit.zip",
+        ariaLabel: "Download ClearPath Pest Solutions sample kit",
+        iconSvg: '<svg viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v11h14V10M9 21v-7h6v7"/></svg>'
+      },
+      appointment: {
+        id: "appointment",
+        businessName: "Next Chapter Advisory",
+        lane: "04 · APPOINTMENT / CONSULT",
+        description: "An advisory practice scheduling client consultations, calendar sessions, and intake notes.",
+        zipHref: "kits/appointment-sample-kit.zip",
+        ariaLabel: "Download Next Chapter Advisory sample kit",
+        iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h1M7 17h1m4 0h1m4 0h1"/></svg>'
+      }
+    };
+
+    function renderDedicatedSampleKit(sc) {
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      return `
+        <section class="kit-selector" aria-label="Sample business kit for selected pathway" data-pathway="${escapeHtml(kit.id)}">
+          <article class="kit-row">
+            <div class="kit-icon" aria-hidden="true">${kit.iconSvg}</div>
+            <div>
+              <h3 class="kit-name">${escapeHtml(kit.businessName)}</h3>
+              <p class="kit-lane">${escapeHtml(kit.lane)}</p>
+              <p class="kit-description">${escapeHtml(kit.description)}</p>
+              <a class="kit-download-btn" href="${escapeHtml(kit.zipHref)}" download aria-label="${escapeHtml(kit.ariaLabel)}">
+                Download sample kit (.zip) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    const SCENARIOS = {
+      pickup: {
+        id: "pickup",
+        name: "Local Pickup",
+        persona: "Bakery & Counter Shop",
+        modelLabel: "Local Pickup Model",
+        cardSummary: "Counter orders picked up within a scheduled pickup window.",
+        triggerPlaceholder: "e.g., Order picked up at the counter and marked fulfilled—unless the customer flagged an unresolved item, in which case we pause follow-up until resolved.",
+        audiencePlaceholder: "e.g., Pre-order and counter pickup customers",
+        dataSourcesPlaceholder: "e.g., Sample order export, customer reviews/form replies, pre-sale traffic snapshot, and customer notes",
+        completeRulePlaceholder: "e.g., Order is picked up and paid with no open issue; if an issue is open, hold follow-up until resolved.",
+        sampleFolderRoot: "Reputation & Feedback — Local Pickup",
+        sampleWorkingFile: "Pickup_Feedback_Tracker",
+        sampleExamples: [
+          "Example 1: Completed pickup order with positive packaging feedback and no open issue.",
+          "Example 2: Counter pickup order with a question about Saturday pickup hours.",
+          "Example 3: Pickup order with an unresolved missing-item note."
+        ],
+        defaultOwner: "Store Lead (reviews published pickup details & draft tracker)",
+        defaultReviewer: "Owner / Manager (reviews any proposed external update before publishing)",
+        defaultRec: "Confirm pickup hours and counter instructions are clear and consistent before sending any follow-up."
+      },
+      delivery: {
+        id: "delivery",
+        name: "Local Delivery",
+        persona: "Meal Prep & Florist",
+        modelLabel: "Local Delivery Model",
+        cardSummary: "Scheduled local drop-offs, delivery windows, and customer notes.",
+        triggerPlaceholder: "e.g., Delivery marked completed—unless a replacement or open customer note is pending, in which case follow-up waits.",
+        audiencePlaceholder: "e.g., Local delivery customers",
+        dataSourcesPlaceholder: "e.g., Sample delivery orders export, reviews/form replies, pre-sale traffic snapshot, and customer notes",
+        completeRulePlaceholder: "e.g., Delivery is completed with no open issue or pending replacement; hold follow-up while an issue is open.",
+        sampleFolderRoot: "Reputation & Feedback — Local Delivery",
+        sampleWorkingFile: "Delivery_Feedback_Tracker",
+        sampleExamples: [
+          "Example 1: Completed local delivery with positive feedback and no open issue.",
+          "Example 2: Scheduled delivery asking about weekend delivery windows.",
+          "Example 3: Delivery order with an unresolved customer note."
+        ],
+        defaultOwner: "Operations Coordinator (reviews delivery window clarity & tracker rows)",
+        defaultReviewer: "Founder / Operations Lead (reviews proposed updates before publishing)",
+        defaultRec: "Verify delivery window wording and keep open customer notes on hold until resolved."
+      },
+      service: {
+        id: "service",
+        name: "On-Site Service",
+        persona: "Pest Control & Home Repair",
+        modelLabel: "On-Site Service Model",
+        cardSummary: "Property visits, completed job logs, and customer follow-up notes.",
+        triggerPlaceholder: "e.g., Service visit completed—unless an open service issue or callback note is present, in which case follow-up is held.",
+        audiencePlaceholder: "e.g., Residential service customers",
+        dataSourcesPlaceholder: "e.g., Sample completed visits export, reviews/form replies, pre-sale traffic snapshot, and sample dispatch notes",
+        completeRulePlaceholder: "e.g., Visit is completed with no open issue or callback note; hold follow-up if a customer issue is unresolved.",
+        sampleFolderRoot: "Reputation & Feedback — On-Site Service",
+        sampleWorkingFile: "Service_Feedback_Tracker",
+        sampleExamples: [
+          "Example 1: Completed property visit with positive feedback and no open issue.",
+          "Example 2: Completed visit with a question about Saturday service availability.",
+          "Example 3: Visit record with an unresolved customer note."
+        ],
+        defaultOwner: "Office / Dispatch Lead (reviews published schedule details & draft tracker)",
+        defaultReviewer: "Service Manager (reviews proposed updates before publishing)",
+        defaultRec: "Check published service availability details and confirm open customer notes remain on hold."
+      },
+      appointment: {
+        id: "appointment",
+        name: "Appointment / Consult",
+        persona: "Clinic, Salon & Advisory",
+        modelLabel: "Appointment / Consult Model",
+        cardSummary: "Scheduled bookings, session notes, and client follow-up drafts.",
+        triggerPlaceholder: "e.g., Scheduled consultation or session completed—unless rescheduled or an open note exists, in which case follow-up waits.",
+        audiencePlaceholder: "e.g., Consultation and appointment clients",
+        dataSourcesPlaceholder: "e.g., Sample calendar bookings export, reviews/form replies, pre-sale traffic snapshot, and sample client threads",
+        completeRulePlaceholder: "e.g., Session is completed with no open reschedule or client issue; hold follow-up if rescheduled or unresolved.",
+        sampleFolderRoot: "Reputation & Feedback — Appointments",
+        sampleWorkingFile: "Appointment_Feedback_Tracker",
+        sampleExamples: [
+          "Example 1: Completed consultation with positive feedback and no open issue.",
+          "Example 2: Consultation asking about Saturday session availability.",
+          "Example 3: Booking record showing a rescheduled appointment that has not yet been completed."
+        ],
+        defaultOwner: "Client Experience Lead (reviews session reminders & booking details)",
+        defaultReviewer: "Practice Lead (reviews proposed updates before publishing)",
+        defaultRec: "Review appointment availability and pre-session instructions before sharing any follow-up."
+      }
+    };
+
+    const CURRENT_HABIT_OPTIONS = [
+      {
+        label: "Feedback and customer notes sit in separate places and rarely turn into structured action",
+        interpretation: "records and notes are currently spread across separate places without a consistent review step",
+        adaptation: "grouping your source files inside your own Google Drive folder so Gemini can review them together"
+      },
+      {
+        label: "We track completed orders or sessions, but don't have a steady follow-up check",
+        interpretation: "you track completed work, but need a clearer rule for when a record is ready for a draft",
+        adaptation: "defining explicit completion and hold rules before drafting any follow-up message"
+      },
+      {
+        label: "Follow-ups happen inconsistently or don't pause when an issue is unresolved",
+        interpretation: "you want a clearer pause rule so unresolved issues are held back from routine follow-ups",
+        adaptation: "explicitly flagging unresolved items as HOLD in your tracker and review notes"
+      },
+      {
+        label: "Exports and notes accumulate without a clear bridge from raw data to one practical next step",
+        interpretation: "raw exports and notes accumulate without a repeatable path to a reviewed summary",
+        adaptation: "separating raw uploads, cleaned records, working guides, and draft briefs inside your Google Workspace"
+      }
+    ];
+
+    const OUTCOME_OPTIONS = [
+      {
+        label: "A tailored follow-up draft for an eligible sample record + a clear prompt structure",
+        interpretation: "a practical prompt and tailored draft message you can inspect and refine",
+        adaptation: "drafting a message tailored to a customer's record while holding back unresolved cases"
+      },
+      {
+        label: "Clear owner and reviewer roles for reviewing recommendations",
+        interpretation: "clear human ownership before any external message or change is used",
+        adaptation: "assigning an Owner and Reviewer in your final plan"
+      },
+      {
+        label: "A repeatable Google Workspace folder & prompt plan I can adapt later",
+        interpretation: "a structured Workspace plan you can adapt to your own business after the session",
+        adaptation: "organizing your Drive structure, guides, and draft brief in one exportable plan"
+      }
+    ];
+
+    const WORKSPACE_TOOLS = [
+      "Google Sheets",
+      "Gemini in Google Workspace",
+      "Google Drive",
+      "Gmail",
+      "Google Calendar",
+      "Google Docs",
+      "Google Forms",
+      "Google Apps Script",
+      "Google Workspace Studio"
+    ];
+
+    const HANDOFF_TARGETS = [
+      "Marketing & Content Drafts (for human review)",
+      "Service & Offer Improvements (for human review)",
+      "Weekly Operations Brief (for human review)",
+      "Internal Team Lead Review Only"
+    ];
+
+    const STEP3_VERIFY_CHECKS = [
+      "Are the tracker rows consistent with the supplied records?",
+      "Were completion and hold rules applied correctly?",
+      "Were unresolved issues identified?",
+      "Does the generated message reflect the eligible customer's actual experience?",
+      "Has unnecessary sensitive information been excluded?"
+    ];
+
+    const EVAL_CHECKS = [
+      "Completion rules were applied to distinguish eligible records from items on hold.",
+      "Unresolved customer issues or reschedules were identified for hold rather than follow-up.",
+      "The draft message reflects the customer's purchase or visit details without sending anything live."
+    ];
+
+    function getDefaultState() {
+      return {
+        started: false,
+        step: 1,
+        scenarioId: "service",
+        customTrigger: "",
+        customAudience: "",
+        customDataSources: "",
+        comfortIdx: 0,
+        outcomeIdx: 0,
+        completeRuleNote: "",
+        step3VerifyChecked: [false, false, false, false, false],
+        capturedStep3: "",
+        selectedTools: ["Google Sheets", "Gemini in Google Workspace", "Google Drive", "Google Docs"],
+        handoffTargetIdx: 0,
+        capturedStep4: "",
+        evalChecked: [false, false, false],
+        capturedStep5: "",
+        automationTrack: "script",
+        automationTestStatus: "Not yet tested",
+        capturedStep6: "",
+        actionOwner: "",
+        actionReviewer: "",
+        oneRecommendation: "",
+        exportFormat: "doc"
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const rawV8 = localStorage.getItem(STORAGE_KEY);
+        if (rawV8) {
+          const parsed = JSON.parse(rawV8);
+          return sanitizeLoadedState(parsed);
+        }
+        // Migrate compatible participant inputs from v7 if v8 does not exist yet
+        const rawV7 = localStorage.getItem(LEGACY_V7_KEY);
+        if (rawV7) {
+          const parsedV7 = JSON.parse(rawV7);
+          const migrated = getDefaultState();
+          if (parsedV7 && typeof parsedV7 === "object") {
+            if (typeof parsedV7.started === "boolean") migrated.started = parsedV7.started;
+            if (typeof parsedV7.step === "number" && parsedV7.step >= 1 && parsedV7.step <= 8) {
+              migrated.step = parsedV7.step;
+            }
+            if (SCENARIOS[parsedV7.scenarioId]) migrated.scenarioId = parsedV7.scenarioId;
+            if (typeof parsedV7.customTrigger === "string") migrated.customTrigger = parsedV7.customTrigger;
+            if (typeof parsedV7.customAudience === "string") migrated.customAudience = parsedV7.customAudience;
+            if (typeof parsedV7.customDataSources === "string") migrated.customDataSources = parsedV7.customDataSources;
+            if (typeof parsedV7.comfortIdx === "number" && parsedV7.comfortIdx >= 0 && parsedV7.comfortIdx < CURRENT_HABIT_OPTIONS.length) {
+              migrated.comfortIdx = parsedV7.comfortIdx;
+            }
+            if (typeof parsedV7.outcomeIdx === "number" && parsedV7.outcomeIdx >= 0 && parsedV7.outcomeIdx < OUTCOME_OPTIONS.length) {
+              migrated.outcomeIdx = parsedV7.outcomeIdx;
+            }
+            if (typeof parsedV7.completeRuleNote === "string") migrated.completeRuleNote = parsedV7.completeRuleNote;
+            if (typeof parsedV7.capturedStep3 === "string") migrated.capturedStep3 = parsedV7.capturedStep3;
+            if (Array.isArray(parsedV7.selectedTools)) {
+              const validTools = parsedV7.selectedTools
+                .map(t => t.replace(/\s*\(optional later\)\s*$/i, ""))
+                .filter(t => WORKSPACE_TOOLS.includes(t));
+              if (validTools.length > 0) migrated.selectedTools = validTools;
+            }
+            if (typeof parsedV7.handoffTargetIdx === "number" && parsedV7.handoffTargetIdx >= 0 && parsedV7.handoffTargetIdx < HANDOFF_TARGETS.length) {
+              migrated.handoffTargetIdx = parsedV7.handoffTargetIdx;
+            }
+            if (typeof parsedV7.capturedStep4 === "string") migrated.capturedStep4 = parsedV7.capturedStep4;
+            if (Array.isArray(parsedV7.evalChecked) && parsedV7.evalChecked.length === EVAL_CHECKS.length) {
+              migrated.evalChecked = parsedV7.evalChecked.map(Boolean);
+            }
+            if (typeof parsedV7.capturedStep5 === "string") migrated.capturedStep5 = parsedV7.capturedStep5;
+            if (parsedV7.automationTrack === "script" || parsedV7.automationTrack === "studio") {
+              migrated.automationTrack = parsedV7.automationTrack;
+            }
+            if (typeof parsedV7.capturedStep6 === "string") migrated.capturedStep6 = parsedV7.capturedStep6;
+            if (typeof parsedV7.actionOwner === "string") migrated.actionOwner = parsedV7.actionOwner;
+            if (typeof parsedV7.actionReviewer === "string") migrated.actionReviewer = parsedV7.actionReviewer;
+            if (typeof parsedV7.oneRecommendation === "string") migrated.oneRecommendation = parsedV7.oneRecommendation;
+            if (parsedV7.exportFormat === "doc" || parsedV7.exportFormat === "md" || parsedV7.exportFormat === "other") {
+              migrated.exportFormat = parsedV7.exportFormat;
+            }
+          }
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          } catch (e) {}
+          return migrated;
+        }
+        return getDefaultState();
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function sanitizeLoadedState(parsed) {
+      const merged = { ...getDefaultState(), ...parsed };
+      if (!SCENARIOS[merged.scenarioId]) merged.scenarioId = "service";
+      if (merged.comfortIdx >= CURRENT_HABIT_OPTIONS.length) merged.comfortIdx = 0;
+      if (merged.outcomeIdx >= OUTCOME_OPTIONS.length) merged.outcomeIdx = 0;
+      if (merged.handoffTargetIdx >= HANDOFF_TARGETS.length) merged.handoffTargetIdx = 0;
+      if (!Array.isArray(merged.step3VerifyChecked) || merged.step3VerifyChecked.length !== STEP3_VERIFY_CHECKS.length) {
+        merged.step3VerifyChecked = [false, false, false, false, false];
+      }
+      if (!Array.isArray(merged.evalChecked) || merged.evalChecked.length !== EVAL_CHECKS.length) {
+        merged.evalChecked = [false, false, false];
+      }
+      return merged;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, msg = "Copied to clipboard") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    function getScenario() {
+      return SCENARIOS[state.scenarioId] || SCENARIOS.service;
+    }
+
+    function getModelName(sc) {
+      return sc.modelLabel;
+    }
+
+    function getTriggerText(sc) {
+      return state.customTrigger.trim() || sc.triggerPlaceholder.replace(/^e\.g\.,\s*/i, "");
+    }
+
+    function getAudienceName(sc) {
+      return state.customAudience.trim() || sc.audiencePlaceholder.replace(/^e\.g\.,\s*/i, "");
+    }
+
+    function getDataSourcesText(sc) {
+      return state.customDataSources.trim() || sc.dataSourcesPlaceholder.replace(/^e\.g\.,\s*/i, "");
+    }
+
+    function getCompleteRuleText(sc) {
+      return state.completeRuleNote.trim() || sc.completeRulePlaceholder.replace(/^e\.g\.,\s*/i, "");
+    }
+
+    function getFolderLayoutText(sc, handoffTarget) {
+      return [
+        "📁 " + sc.sampleFolderRoot,
+        "├── 📁 00_Upload_Raw_Data (Original records and incoming exports)",
+        "├── 📁 00-1_Processing (Temporary working copies and items under review)",
+        "├── 📁 01_Incoming_Data (Reviewed records and reference information used for analysis)",
+        "│   └── 📊 " + sc.sampleWorkingFile,
+        "├── 📁 02_Build_Resources (Generated prompts, guides, sample drafts and implementation resources)",
+        "└── 📁 03_Approved_Briefs (Briefs approved by a human reviewer -> " + handoffTarget + ")"
+      ].join("\n");
+    }
+
+    function render() {
+      const shell = document.getElementById("appShell");
+
+      if (!state.started) {
+        shell.innerHTML = `
+          <div class="intro-cover">
+            <svg class="doodle-cloud" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M28 45C17 45 11 38 12 29C13 21 20 16 28 17C31 9 41 5 51 8C58 4 69 6 73 14C82 14 89 20 89 29C89 38 82 45 72 45H28Z" stroke="#fe4404" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="84" cy="54" r="4" stroke="#fe4404" stroke-width="2.2"/>
+              <circle cx="95" cy="63" r="2.6" stroke="#fe4404" stroke-width="2"/>
+            </svg>
+            <div class="intro-kicker">RJ’S INTERACTIVE WORKSHOP SIDECAR · AIICON 2027</div>
+            <h1 class="intro-title">Put Google Workspace to Work</h1>
+            <p class="intro-subtitle">Build a data-backed business improvement system with the tools you already pay for.</p>
+            <div class="intro-rule"></div>
+            <p class="intro-sub">A self-guided companion for turning customer feedback and business records into useful next steps.</p>
+            <div>
+              <button type="button" class="primary-cta" id="startBtn">Start Workshop →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("startBtn").addEventListener("click", () => {
+          state.started = true;
+          state.step = 1;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      const sc = getScenario();
+      const totalSteps = 8;
+      const showOrientation = state.step >= 3;
+
+      const railHtml = Array.from({ length: totalSteps }, (_, i) => {
+        const num = i + 1;
+        const isActive = num === state.step;
+        const isVisited = num < state.step;
+        return `
+          <button type="button" class="chap-btn ${isActive ? "active" : ""} ${isVisited ? "visited" : ""}" data-jump="${num}" aria-label="Step ${num}">
+            0${num}
+            ${isActive ? `
+              <svg class="chap-ring" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+                <path d="M5 17C4 9 12 4 21 4C31 4 37 10 36 17C35 24 27 28 18 28C10 28 5 23 6 16" stroke="#fe4404" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            ` : ""}
+          </button>
+        `;
+      }).join("");
+
+      shell.innerHTML = `
+        <header class="masthead">
+          <div class="masthead-top">
+            <div class="workshop-name">Put Google Workspace to Work</div>
+            <div class="masthead-links">
+              <button class="text-link-btn" id="jumpPlanBtn" type="button">Plan</button>
+              <button class="text-link-btn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="chapter-rail">
+            <div class="chapter-steps">${railHtml}</div>
+            <span class="active-scenario-tag" id="laneBadge" title="Change pathway on Step 01">${sc.name} · ${sc.persona}</span>
+          </div>
+        </header>
+
+        ${showOrientation ? `<section class="signpost-strip" id="orientationBar"></section>` : ""}
+
+        <main class="content-flow" id="stepContainer"></main>
+
+        <footer class="bottom-bar" aria-label="Step Navigation">
+          <div class="bottom-inner">
+            <button class="nav-btn nav-back" id="prevBtn" type="button">← Back</button>
+            <button class="nav-btn nav-next" id="nextBtn" type="button">${state.step === totalSteps ? "Copy Plan ✓" : "Next Step →"}</button>
+          </div>
+        </footer>
+      `;
+
+      const container = document.getElementById("stepContainer");
+
+      if (state.step === 1) renderStep1(container, sc);
+      if (state.step === 2) renderStep2(container, sc);
+      if (state.step === 3) renderStep3(container, sc);
+      if (state.step === 4) renderStep4(container, sc);
+      if (state.step === 5) renderStep5(container, sc);
+      if (state.step === 6) renderStep6(container, sc);
+      if (state.step === 7) renderStep7(container, sc);
+      if (state.step === 8) renderStep8(container, sc);
+
+      shell.querySelectorAll(".chap-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.step = Number(btn.dataset.jump);
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.step > 1) {
+          state.step--;
+        } else {
+          state.started = false;
+        }
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (state.step < totalSteps) {
+          state.step++;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          copyText(buildBlueprintMarkdown(), "Full plan copied!");
+        }
+      });
+
+      document.getElementById("laneBadge").addEventListener("click", () => {
+        state.step = 1;
+        saveState();
+        render();
+      });
+
+      document.getElementById("jumpPlanBtn").addEventListener("click", () => {
+        state.step = 8;
+        saveState();
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!confirm("Reset this Sidecar and clear your notes?")) return;
+        state = getDefaultState();
+        saveState();
+        render();
+        showToast("Sidecar reset");
+      });
+    }
+
+    function setOrientation(working, starting, walkingAway) {
+      const bar = document.getElementById("orientationBar");
+      if (!bar) return;
+      bar.innerHTML = `
+        <div class="sp-item">
+          <span class="sp-key">Working In</span>
+          <span class="sp-val">${working}</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-key">Starting From</span>
+          <span class="sp-val">${starting}</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-key">Walking Away With</span>
+          <span class="sp-val">${walkingAway}</span>
+        </div>
+      `;
+    }
+
+    function renderRhythmBar(activePhase) {
+      const phases = ["Copy", "Converse", "Capture", "Keep"];
+      return `
+        <div class="rhythm-bar" aria-label="Workshop Workflow Rhythm">
+          ${phases.map((ph, i) => `
+            <span class="rhythm-pill ${ph === activePhase ? "is-now" : ""}">${ph}</span>
+            ${i < phases.length - 1 ? `<span>→</span>` : ""}
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* STEP 1: Pick your business pathway */
+    function renderStep1(container, sc) {
+      const modelName = getModelName(sc);
+      const audName = getAudienceName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+
+      const cardsHtml = Object.values(SCENARIOS).map(item => {
+        const isSel = item.id === state.scenarioId;
+        return `
+          <button type="button" class="scenario-tile ${isSel ? "selected" : ""}" data-id="${item.id}">
+            <div class="tile-header">
+              <span class="tile-title">${item.name}</span>
+              <span class="tile-role">${item.persona}</span>
+            </div>
+            <div class="tile-desc">${item.cardSummary}</div>
+          </button>
+        `;
+      }).join("");
+
+      const appsHtml = WORKSPACE_APPS.map(app => `
+        <a class="tab-badge" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open Tab ${escapeHtml(app.tab)}: ${escapeHtml(app.name)} in a new browser tab">
+          <span class="tab-num">Tab ${escapeHtml(app.tab)}</span>
+          <span class="tab-name">${escapeHtml(app.name)} ↗</span>
+          <span class="tab-job">${escapeHtml(app.description)}</span>
+        </a>
+      `).join("");
+
+      const triggerDetail = state.customTrigger.trim()
+        ? ` triggered when <strong>${escapeHtml(state.customTrigger.trim())}</strong>`
+        : "";
+
+      container.innerHTML = `
+        <p class="hook-line">Google Workspace can turn post-sale orders, bookings, inbox replies, and reviews into one clear next action instead of a jumble of information that you don't have time [or desire] to work through.</p>
+
+        <span class="chapter-num">Step 01</span>
+        <h1 class="step-heading">Pick your business pathway</h1>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 01 PATHWAY & WORKSPACE TABS",
+          title: "Choose your pathway and get your workspace ready",
+          bodyHtml: `
+            <p style="margin:0 0 8px;">Select one pathway card below.</p>
+            <div class="scenario-grid">${cardsHtml}</div>
+            <p class="eyebrow-sub">Switching pathways starts a fresh exercise. Export your notes first if you want to keep them.</p>
+            <p>Open another browser window with these tabs.</p>
+            <div class="tabs-grid" aria-label="Google Workspace workshop applications">${appsHtml}</div>
+          `
+        })}
+
+        <aside class="account-access-note" aria-label="Personal Google account guidance">
+          <p class="account-access-title">Using a personal Google account?</p>
+          <p style="margin:0 0 6px;">Google application capabilities can vary depending on your account type, subscription plan, administrator settings, and experimental feature availability. <strong>Google Workspace Studio</strong> may be available to eligible personal Google accounts through <strong>Google Workspace Experiments</strong> (subject to current rollout and account eligibility).</p>
+          <p style="margin:0;">If Workspace Studio is unavailable on your account, you can use the <strong>Google Apps Script</strong> track in Step 06—Apps Script and Workspace Studio are two distinct automation approaches rather than a free-versus-paid tier of the same tool.</p>
+        </aside>
+
+        <section class="vocab-key" aria-label="How to use your Sidecar">
+          <h2 class="vocab-key-title">How to use your Sidecar</h2>
+          <ul class="vocab-key-list">
+            <li class="vocab-key-item">
+              <span class="vocab-badge yt">${INSTR_ICONS.cursor}<span>YOUR TURN:</span></span>
+              <span>Something for you to do.</span>
+            </li>
+            <li class="vocab-key-item">
+              <span class="vocab-badge wg">${INSTR_ICONS.sparkles}<span>WORK WITH GEMINI:</span></span>
+              <span>An activity to complete with AI assistance.</span>
+            </li>
+            <li class="vocab-key-item">
+              <span class="vocab-badge cc">${INSTR_ICONS.clipboardCheck}<span>CHECK &amp; CAPTURE:</span></span>
+              <span>Review your results and keep what matters.</span>
+            </li>
+            <li class="vocab-key-item">
+              <span class="vocab-badge fl">${INSTR_ICONS.bookmark}<span>FOR LATER:</span></span>
+              <span>Guidance for implementing your workflow after the workshop.</span>
+            </li>
+          </ul>
+        </section>
+
+        <hr class="section-divider" />
+
+        <span class="eyebrow-label" style="margin-top:0;">Your business details (optional)</span>
+        <p class="eyebrow-sub">Add your own business details if you have them, or leave these blank to run with our sample model.</p>
+
+        <div class="field-block" style="margin-top:0;">
+          <label class="field-question" for="customTriggerInput">In your own business, what post-sale event normally signals that a customer interaction is done?</label>
+          <textarea class="editorial-textarea compact" id="customTriggerInput" placeholder="${escapeHtml(sc.triggerPlaceholder)}">${escapeHtml(state.customTrigger)}</textarea>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="customAudInput">Who is your customer or client?</label>
+          <input class="editorial-input" id="customAudInput" type="text" placeholder="${escapeHtml(sc.audiencePlaceholder)}" value="${escapeHtml(state.customAudience)}" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="customDataInput">What records or messages exist in your business (exports, form responses, notes)?</label>
+          <textarea class="editorial-textarea compact" id="customDataInput" placeholder="${escapeHtml(sc.dataSourcesPlaceholder)}">${escapeHtml(state.customDataSources)}</textarea>
+        </div>
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Confirm your current pathway",
+          innerHtml: `
+            <div class="callout-note" id="step1Summary" style="margin-top:0;">
+              <span class="callout-kicker">Captured Workshop Context</span>
+              Selected pathway: <strong>${escapeHtml(sc.name)}</strong> (<strong>${escapeHtml(modelName)}</strong>)${triggerDetail} for <strong>${escapeHtml(audName)}</strong>. Sample business available: <strong>${escapeHtml(kit.businessName)}</strong>.
+            </div>
+          `
+        })}
+      `;
+
+      container.querySelectorAll(".scenario-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.scenarioId === btn.dataset.id) return;
+          const format = state.exportFormat;
+          state = {...getDefaultState(), started: true, scenarioId: btn.dataset.id, exportFormat: format};
+          saveState();
+          render();
+        });
+      });
+
+      const updateStep1Live = () => {
+        const curSc = getScenario();
+        const curKit = SAMPLE_KITS[curSc.id] || SAMPLE_KITS.service;
+        const box = document.getElementById("step1Summary");
+        const tDetail = state.customTrigger.trim()
+          ? ` triggered when <strong>${escapeHtml(state.customTrigger.trim())}</strong>`
+          : "";
+        if (box) {
+          box.innerHTML = `
+            <span class="callout-kicker">Captured Workshop Context</span>
+            Selected pathway: <strong>${escapeHtml(curSc.name)}</strong> (<strong>${escapeHtml(getModelName(curSc))}</strong>)${tDetail} for <strong>${escapeHtml(getAudienceName(curSc))}</strong>. Sample business available: <strong>${escapeHtml(curKit.businessName)}</strong>.
+          `;
+        }
+      };
+
+      document.getElementById("customTriggerInput").addEventListener("input", (e) => {
+        state.customTrigger = e.target.value;
+        saveState();
+        updateStep1Live();
+      });
+
+      document.getElementById("customAudInput").addEventListener("input", (e) => {
+        state.customAudience = e.target.value;
+        saveState();
+        updateStep1Live();
+      });
+
+      document.getElementById("customDataInput").addEventListener("input", (e) => {
+        state.customDataSources = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 2: Set completion rules and working folders */
+    function renderStep2(container, sc) {
+      const habit = CURRENT_HABIT_OPTIONS[state.comfortIdx] || CURRENT_HABIT_OPTIONS[0];
+      const outcome = OUTCOME_OPTIONS[state.outcomeIdx] || OUTCOME_OPTIONS[0];
+      const modelName = getModelName(sc);
+      const handoffTarget = HANDOFF_TARGETS[state.handoffTargetIdx] || HANDOFF_TARGETS[0];
+      const folderLayout = getFolderLayoutText(sc, handoffTarget);
+
+      const folderGuidancePrompt = `Help me set up a clear working folder structure inside my own Google Drive for the ${sc.persona} (${modelName}) feedback workflow. My business context: ${getAudienceName(sc)}; ${getTriggerText(sc)}; ${getDataSourcesText(sc)}.
+
+Target folder structure:
+- ${sc.sampleFolderRoot}
+  - 00_Upload_Raw_Data (Original records and incoming exports)
+  - 00-1_Processing (Temporary working copies and items under review)
+  - 01_Incoming_Data (Reviewed records and reference information used for analysis, including ${sc.sampleWorkingFile})
+  - 02_Build_Resources (Generated prompts, guides, sample drafts and implementation resources)
+  - 03_Approved_Briefs (Briefs approved by a human reviewer; keep unreviewed drafts clearly labeled as drafts until approved)
+
+Please:
+1. If my Google account and Gemini integration support creating folders in Google Drive directly, help me create these folders now; otherwise, provide clear step-by-step instructions so I can create them in Google Drive myself.
+2. Explain briefly how keeping raw uploads, temporary working copies, reviewed records, build resources, and human-approved briefs separate prevents unreviewed drafts from being treated as final.
+
+Do not assume files or emails already exist in my account.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 02</span>
+        <h1 class="step-heading">Set completion rules and working folders</h1>
+        <p>Before gathering your records, establish two guardrails: <strong>clear completion and hold rules</strong> so unresolved issues pause routine follow-ups, and a <strong>working folder structure in Tab 02 (Google Drive)</strong> so raw files, reviewed records, reusable guides, and approved briefs stay clearly separated.</p>
+
+        <div class="callout-note" style="margin-top:0; margin-bottom:18px;">
+          <span class="callout-kicker">Completion &amp; Hold Rule Principle</span>
+          A routine follow-up is eligible when the relevant customer interaction is complete and no unresolved operational issue requires further attention. An incomplete interaction, unresolved complaint, pending replacement, callback, or reschedule should remain on <strong>HOLD</strong> until the applicable rule is satisfied—never based on anticipated sentiment or likelihood of a positive review.
+        </div>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 02 CHOICES & COMPLETION RULE",
+          title: "Select your current baseline and define your completion rule",
+          bodyHtml: `
+            <div class="dialogue-thread" style="margin:10px 0 14px;">
+              <div class="field-block" style="margin-top:0;">
+                <span class="field-question">How are post-sale records and feedback handled in your business right now?</span>
+                <div class="option-list">
+                  ${CURRENT_HABIT_OPTIONS.map((opt, idx) => `
+                    <button type="button" class="choice-row ${state.comfortIdx === idx ? "active" : ""}" data-q="comfort" data-idx="${idx}">
+                      <span class="radio-dot"></span>
+                      <span>${opt.label}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="field-block">
+                <span class="field-question">What would be most useful for you to leave with today?</span>
+                <div class="option-list">
+                  ${OUTCOME_OPTIONS.map((opt, idx) => `
+                    <button type="button" class="choice-row ${state.outcomeIdx === idx ? "active" : ""}" data-q="outcome" data-idx="${idx}">
+                      <span class="radio-dot"></span>
+                      <span>${opt.label}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label class="field-question" for="completeRuleInput">For the ${escapeHtml(modelName)} pathway, what counts as "complete"—and when should a follow-up remain on HOLD?</label>
+              <textarea class="editorial-textarea" id="completeRuleInput" placeholder="${escapeHtml(sc.completeRulePlaceholder)}">${escapeHtml(state.completeRuleNote)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderWorkWithGemini({
+          label: "WORK WITH GEMINI · TAB 01",
+          guideHtml: "Copy this prompt into <strong>Tab 01 (Gemini)</strong> to assist with setting up your working folders in Google Drive where supported, or to get step-by-step creation instructions.",
+          promptText: folderGuidancePrompt,
+          copyBtnId: "copyFolderPromptBtn"
+        })}
+
+        ${renderYourTurn({
+          label: "YOUR TURN · TAB 02 / GOOGLE DRIVE",
+          title: "Establish your working folder structure in Google Drive",
+          bodyHtml: `
+            <p style="margin:0 0 8px;">Confirm your working folders exist in <strong>Tab 02 (Google Drive)</strong>. If direct Drive creation isn't available on your account, click <strong>+ New → New folder</strong> in Tab 02 to create the root folder and five subfolders manually:</p>
+            <div class="tree-block">${escapeHtml(folderLayout)}</div>
+          `
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Capture what you established in Step 02",
+          promptText: "Verify your baseline choices, completion rule, and working folders before moving to your sample kit.",
+          innerHtml: `
+            <div class="callout-note" id="step2Summary" style="margin-top:0;">
+              <span class="callout-kicker">Captured Step 02 Notes</span>
+              You noted that <strong>${habit.interpretation}</strong> and selected <strong>${outcome.interpretation}</strong>. Completion &amp; hold rule: <strong id="step2RuleLive">${escapeHtml(getCompleteRuleText(sc))}</strong>.
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "Once your rules are tested, you can configure recurring folder routines or scheduled automations to organize incoming exports on a regular cadence—while preserving original source records.",
+          detailSummary: "Optional post-workshop folder automation note",
+          detailHtml: "During this workshop, establish your folders manually or with Gemini assistance in Google Drive without deleting original source files. Any recurring folder routing is an optional post-workshop enhancement."
+        })}
+      `;
+
+      container.querySelectorAll(".choice-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          if (btn.dataset.q === "comfort") state.comfortIdx = idx;
+          if (btn.dataset.q === "outcome") state.outcomeIdx = idx;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("completeRuleInput").addEventListener("input", (e) => {
+        state.completeRuleNote = e.target.value;
+        saveState();
+        const liveEl = document.getElementById("step2RuleLive");
+        if (liveEl) {
+          liveEl.textContent = getCompleteRuleText(sc);
+        }
+      });
+
+      document.getElementById("copyFolderPromptBtn").addEventListener("click", () => {
+        copyText(folderGuidancePrompt, "Folder setup prompt copied!");
+      });
+    }
+
+    /* STEP 3: Let's put your data to work */
+    function renderStep3(container, sc) {
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const completeRule = getCompleteRuleText(sc);
+
+      setOrientation(
+        "Gemini, Google Drive & Google Sheets",
+        "Your records or sample kit",
+        "Reviewed tracker, follow-up draft & reusable guide"
+      );
+
+      const sanitizeAndFollowUpPrompt = `Help me review the records I provide for this workflow. I may use my own business records or the optional sample kit for ${kit.businessName}. Identify which records I supplied; do not mix sample and real records or assume access to other files. Do not claim files were saved or modified unless confirmed.
+
+Selected pathway: ${sc.name} (${modelName})
+Business context: ${getAudienceName(sc)}; ${getTriggerText(sc)}; ${getDataSourcesText(sc)}
+Completion and hold rule: ${completeRule}
+
+Review the files I provide (orders or bookings, feedback, traffic, correspondence, or other relevant records). Work with what is available; identify missing sources without inventing them. Then:
+1. Prepare a clean six-column customer tracker with these exact columns:
+   1. Date
+   2. Record ID
+   3. Purchase / Service Item
+   4. Completion Status
+   5. Follow-Up Hold / Status
+   6. Customer Comment / Relevant Note
+   - Remove unnecessary personal identifiers and sensitive details from the working tracker while preserving record IDs and information needed to support the analysis.
+   - Use the supplied source records to identify unresolved issues, incomplete interactions, and reschedules.
+   - Clearly flag eligible records and records requiring HOLD.
+   - Do not invent missing information; identify records requiring clarification when necessary.
+2. Generate ONE tailored follow-up message for an eligible customer in the supplied records based on their actual purchase, service, or session—while keeping HOLD records paused. Do not send any message.
+3. Generate a concise reusable guide titled:
+   Guide 03: Data Preparation & Follow-Up Drafts
+   Explain how to repeat the process with a future batch of records, including the completion rule, hold logic, data preparation, and human verification.
+4. Return a short summary block I can paste into my workshop notes.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 03</span>
+        <h1 class="step-heading">Let's put your data to work</h1>
+        <p>Let’s organize your records, draft a follow-up and keep a guide you can use again.</p>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · TAB 02 / GOOGLE DRIVE",
+          title: "Gather your records",
+          bodyHtml: `
+            <p style="margin:0 0 8px;">Use your own records, or download and unzip our sample kit. Upload the files you want to work with to <code>00_Upload_Raw_Data</code>. Use only information you’re permitted to share with Gemini; remove sensitive details first.</p>
+            ${renderDedicatedSampleKit(sc)}
+          `
+        })}
+
+        ${renderRhythmBar("Copy")}
+
+        ${renderWorkWithGemini({
+          label: "WORK WITH GEMINI · TAB 01",
+          guideHtml: `Copy the prompt into <strong>Tab 01 (Gemini)</strong> and attach your files using <strong>+ (Add files)</strong> or select them from Drive if available.`,
+          promptText: sanitizeAndFollowUpPrompt,
+          copyBtnId: "copyStarterBtn"
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Review what Gemini produced",
+          promptText: "Verify the items below before saving your tracker and guide:",
+          innerHtml: `
+            <div class="option-list">
+              ${STEP3_VERIFY_CHECKS.map((item, idx) => {
+                const checked = state.step3VerifyChecked[idx];
+                return `
+                  <label class="check-row ${checked ? "checked" : ""}">
+                    <input type="checkbox" data-s3idx="${idx}" ${checked ? "checked" : ""} />
+                    <span>${item}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `
+        })}
+
+        ${renderYourTurn({
+          label: "YOUR TURN · TAB 03 / GOOGLE SHEETS",
+          title: "Save your working tracker",
+          bodyHtml: `
+            <p style="margin:0;">Open <strong>Tab 03 (Google Sheets)</strong>, create a spreadsheet named <code>${escapeHtml(sc.sampleWorkingFile)}</code>, populate it with the reviewed six-column tracker (using direct export if available or copying and pasting the table from Gemini), and save it inside your <code>01_Incoming_Data</code> folder.</p>
+          `
+        })}
+
+        ${renderYourTurn({
+          label: "YOUR TURN · TAB 02 / GOOGLE DRIVE",
+          title: "Keep the resources you'll reuse",
+          bodyHtml: `
+            <p style="margin:0;">Save the generated follow-up message and <strong>Guide 03: Data Preparation &amp; Follow-Up Drafts</strong> inside your <code>02_Build_Resources</code> folder in <strong>Tab 02 (Google Drive)</strong>. Keep your original source files available so you can reference them alongside <code>${escapeHtml(sc.sampleWorkingFile)}</code> in Step 04.</p>
+          `
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Retain your Step 03 notes",
+          promptText: "Paste the summary block, follow-up draft, or verification notes from Gemini below so they carry into your final plan.",
+          innerHtml: `
+            <div class="field-block" style="margin-top:0;">
+              <label class="field-question" for="cap3Input">Captured tracker review, follow-up draft &amp; Guide 03 notes</label>
+              <textarea class="editorial-textarea" id="cap3Input" placeholder="Paste your reviewed tracker notes, follow-up draft, and Guide 03 summary here...">${escapeHtml(state.capturedStep3)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "Once you’re happy with your completion and hold rules, you can automate the repeatable data preparation and draft-generation steps on a schedule.",
+          detailSummary: "Optional post-workshop automation note",
+          detailHtml: "Do not activate recurring background automation during this workshop step. Keep human review in place before any outbound follow-up is sent."
+        })}
+      `;
+
+      document.getElementById("copyStarterBtn").addEventListener("click", () => {
+        copyText(sanitizeAndFollowUpPrompt, "Step 03 prompt copied!");
+      });
+
+      container.querySelectorAll(".check-row input[data-s3idx]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = Number(cb.dataset.s3idx);
+          state.step3VerifyChecked[idx] = cb.checked;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("cap3Input").addEventListener("input", (e) => {
+        state.capturedStep3 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 4: Connect takeaways and draft a brief */
+    function renderStep4(container, sc) {
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const handoffTarget = HANDOFF_TARGETS[state.handoffTargetIdx] || HANDOFF_TARGETS[0];
+
+      setOrientation(
+        "Gemini, Google Drive & Google Sheets",
+        "Reviewed tracker and source files",
+        "Evidence-backed draft brief & reusable guide"
+      );
+
+      const toolsList = state.selectedTools.length > 0
+        ? state.selectedTools.join(", ")
+        : "Google Sheets, Google Drive, Google Docs, Gemini";
+
+      const insightPrompt = `Act as a practical operations analyst reviewing the records I provide for ${sc.name} (${modelName}). Use my own records or the sample kit, whichever I supplied in Step 03. Do not mix them or assume access to other records.
+
+Planned tools in my eventual workflow: ${toolsList}
+Target human review destination for the draft brief: ${handoffTarget}
+
+Analyze the available sources, including any of the following I provide:
+- The reviewed customer tracker (${sc.sampleWorkingFile}) from Step 03
+- Supplied transaction or booking records
+- Supplied customer reviews and form responses
+- Supplied website traffic snapshot
+- Supplied customer correspondence
+
+Please organize your response clearly into:
+1. Observed patterns across the available sources
+2. Supporting evidence (cite exact Record IDs, filenames, source rows, or relevant quotations—do not treat a website traffic metric as standalone proof of a business outcome)
+3. Reasonable hypotheses (what might explain the patterns, clearly labeled as hypotheses rather than proven facts)
+4. Information requiring further verification (what a human owner should check before acting)
+5. ONE practical recommendation that identifies:
+   - What the business should verify or check first
+   - What specific update or action is proposed
+   - Who should review and approve it before anything goes live
+6. A draft brief (clearly labeled as a DRAFT pending human review—not yet approved) plus a concise reusable guide titled "Guide 04: Evidence-Backed Briefs & Handoff" and a short summary block I can capture in my workshop notes.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 04</span>
+        <h1 class="step-heading">Connect takeaways and draft a brief</h1>
+        <p>What do your records tell you when you look at them together? Let’s find one useful next action.</p>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 04 EVENTUAL WORKFLOW TOOLS & HANDOFF",
+          title: "Note the Google Workspace tools and human review path for your eventual workflow",
+          bodyHtml: `
+            <p style="margin:0 0 8px;">Select the tools you plan to include when you adapt this workflow to your own business later (selecting tools here documents your plan—it does not grant Gemini access to your live inbox, calendar, or business accounts).</p>
+            <div class="field-block" style="margin-top:6px;">
+              <span class="field-question">Tools in your eventual workflow (select all that apply):</span>
+              <div class="storage-grid">
+                ${WORKSPACE_TOOLS.map(tool => {
+                  const isChecked = state.selectedTools.includes(tool);
+                  return `
+                    <label class="check-row ${isChecked ? "checked" : ""}">
+                      <input type="checkbox" value="${escapeHtml(tool)}" ${isChecked ? "checked" : ""} />
+                      <span>${tool}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-question">Where should a draft brief be routed for human review?</span>
+              <div class="option-list">
+                ${HANDOFF_TARGETS.map((target, idx) => `
+                  <button type="button" class="choice-row ${state.handoffTargetIdx === idx ? "active" : ""}" data-idx="${idx}">
+                    <span class="radio-dot"></span>
+                    <span>${target}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `
+        })}
+
+        ${renderRhythmBar("Copy")}
+
+        ${renderWorkWithGemini({
+          label: "WORK WITH GEMINI · TAB 01",
+          guideHtml: `Copy this prompt into <strong>Tab 01 (Gemini)</strong> along with your reviewed <code>${escapeHtml(sc.sampleWorkingFile)}</code> and your available source files. Gemini will return an evidence-backed analysis, a draft brief, and <strong>Guide 04</strong> as text for you to review and save.`,
+          promptText: insightPrompt,
+          copyBtnId: "copyInsightBtn"
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Verify evidence citations and capture your draft brief",
+          promptText: `Confirm every takeaway cites actual Record IDs, filenames, rows, or quotes from the records you supplied (and treats website traffic only as supporting context). Save your draft brief in 02_Build_Resources, clearly labeled DRAFT, until a human reviewer approves it for <code>03_Approved_Briefs</code>, save <strong>Guide 04</strong> in <code>02_Build_Resources</code>, and paste your summary below.`,
+          innerHtml: `
+            <div class="field-block" style="margin-top:0;">
+              <label class="field-question" for="cap4Input">Captured draft brief, supporting evidence &amp; Guide 04 notes:</label>
+              <textarea class="editorial-textarea" id="cap4Input" placeholder="Paste the evidence-backed draft brief, cited record IDs, and Guide 04 notes here...">${escapeHtml(state.capturedStep4)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "When you put this routine to work, keep unreviewed drafts clearly labeled as drafts until a human reviewer signs off and moves approved briefs into 03_Approved_Briefs.",
+          detailSummary: "Optional post-workshop brief routing note",
+          detailHtml: "During this workshop, you review and save the draft brief text yourself. As you refine your workflow, you can decide whether to store drafts in Google Docs manually or connect additional tools after testing."
+        })}
+      `;
+
+      container.querySelectorAll(".storage-grid .check-row input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const val = cb.value;
+          if (cb.checked) {
+            if (!state.selectedTools.includes(val)) state.selectedTools.push(val);
+          } else {
+            state.selectedTools = state.selectedTools.filter(item => item !== val);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll(".option-list .choice-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.handoffTargetIdx = Number(btn.dataset.idx);
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("copyInsightBtn").addEventListener("click", () => {
+        copyText(insightPrompt, "Step 04 analysis prompt copied!");
+      });
+
+      document.getElementById("cap4Input").addEventListener("input", (e) => {
+        state.capturedStep4 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 5: Test your rules on three sample cases */
+    function renderStep5(container, sc) {
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const audName = getAudienceName(sc);
+      const completeRule = getCompleteRuleText(sc);
+
+      setOrientation(
+        "Tab 01 · Gemini",
+        "Three representative cases",
+        "Verified rule walkthrough & notes"
+      );
+
+      const examplesBlock = sc.sampleExamples.join("\n");
+
+      const testPrompt = `Help me walk through Three representative cases for ${kit.businessName} (${sc.name} · ${modelName}) serving ${audName}, applying this completion and hold rule: ${completeRule} If I supplied my own records, choose three cases from those records instead of the optional examples below. If information is missing, ask or label hypothetical cases explicitly.
+
+Optional sample cases:
+${examplesBlock}
+
+For each case, show:
+1. Whether it is eligible for a draft follow-up or must stay on HOLD based on the completion and hold rule.
+2. What observation or note applies to that case.
+3. Any missing information needed to classify the case.
+After all three cases, draft one eligible follow-up and ONE overall evidence-backed recommendation for human review.
+
+When I type "End test," summarize what was verified and any rule refinements I should save into my guides in "02_Build_Resources." Keep everything strictly text/draft—do not send messages or modify external files.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 05</span>
+        <h1 class="step-heading">Test your rules on three sample cases</h1>
+        <p>Try your rules on three cases from your own records or our sample model.</p>
+
+        ${renderRhythmBar("Converse")}
+
+        ${renderWorkWithGemini({
+          label: "WORK WITH GEMINI · TAB 01",
+          guideHtml: "Copy this prompt into <strong>Tab 01 (Gemini)</strong> to test your rules across three cases, then reply <code>End test</code> to get a clean summary.",
+          promptText: testPrompt,
+          copyBtnId: "copyTestBtn"
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Evaluate the test walkthrough",
+          promptText: "Check the items that held up during your walkthrough, and capture any rule refinements below.",
+          innerHtml: `
+            <div class="option-list">
+              ${EVAL_CHECKS.map((item, idx) => {
+                const checked = state.evalChecked[idx];
+                return `
+                  <label class="check-row ${checked ? "checked" : ""}">
+                    <input type="checkbox" data-idx="${idx}" ${checked ? "checked" : ""} />
+                    <span>${item}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+            <div class="field-block">
+              <label class="field-question" for="cap5Input">Captured walkthrough observations &amp; rule refinements:</label>
+              <textarea class="editorial-textarea" id="cap5Input" placeholder="Capture what worked or what you would adjust in your completion and hold rules...">${escapeHtml(state.capturedStep5)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "Test your rules with a small batch before enabling recurring automation.",
+          detailSummary: "Optional post-workshop testing guidance",
+          detailHtml: "When moving into your real business later, test edge cases (such as refunds, reschedules, or missing fields) on a small batch first and keep a human reviewer gate on outbound messages."
+        })}
+      `;
+
+      document.getElementById("copyTestBtn").addEventListener("click", () => {
+        copyText(testPrompt, "Sample case prompt copied!");
+      });
+
+      container.querySelectorAll(".check-row input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = Number(cb.dataset.idx);
+          state.evalChecked[idx] = cb.checked;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("cap5Input").addEventListener("input", (e) => {
+        state.capturedStep5 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 6: Explore automation: Apps Script & Workspace Studio */
+    function renderStep6(container, sc) {
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const isScript = state.automationTrack !== "studio";
+
+      setOrientation(
+        isScript ? "Gemini & Apps Script (Tab 04)" : "Gemini & Workspace Studio (Tab 05)",
+        "Verified rules from Step 05",
+        "Controlled test & implementation guide"
+      );
+
+      const appsScriptGeneratorPrompt = `Help me draft reference code and a plain-English setup guide for Google Apps Script (Tab 04 · script.google.com) for my ${sc.name} (${modelName}) workflow using the records and rules we have reviewed so I can save it in my "02_Build_Resources" folder.
+
+Please provide:
+1. A safe, read-only test function named testFolderCheck() that uses an explicitly supplied workshop root folder ID (never searches all Drive) and logs its immediate subfolder names so I can inspect how Apps Script works without modifying or deleting any files.
+2. A well-commented reference script outline showing how incoming rows in "00_Upload_Raw_Data" can be checked against our completion/hold rule and written to "${sc.sampleWorkingFile}" in "01_Incoming_Data"—strictly without sending external emails or deleting original source files automatically.
+3. A step-by-step setup guide titled "Guide 06A: Google Apps Script Setup & Trigger Reference" explaining how to paste, save, review permissions, and optionally configure a time-driven trigger later in my own account.
+
+Return code and instructions as text for me to review and save myself.`;
+
+      const studioGeneratorPrompt = `Help me draft a clear reference outline for a Google Workspace Studio workflow (Tab 05 · studio.workspace.google.com) for my ${sc.name} (${modelName}) workflow using the records and rules we have reviewed so I can save it in my "02_Build_Resources" folder.
+
+Please provide a structured guide titled "Guide 06B: Google Workspace Studio Workflow Reference" covering:
+1. Starter (Trigger): How a scheduled cadence or newly reviewed record initiates the flow.
+2. Condition & Gemini Step: How the flow checks our completion/hold rule, summarizes new feedback, and cites supporting records.
+3. Draft-Only Output Step: How the flow prepares a draft brief or message for human review—never sending external customer messages automatically.
+4. A separate controlled test using synthetic input, an available starter and processing step, and a non-sending output. Ask me to confirm available controls; do not invent actions. Include safe testing and account eligibility notes.
+
+Return text for me to review and save myself.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 06</span>
+        <h1 class="step-heading">Explore automation: Apps Script & Workspace Studio</h1>
+        <p>Choose an automation approach, generate resources and perform one controlled test using <strong>Tab 01 (Gemini)</strong>—<strong>Tab 04 (Google Apps Script)</strong> or <strong>Tab 05 (Google Workspace Studio)</strong>—and save the resulting reference guide into your <code>02_Build_Resources</code> folder.</p>
+
+        <div class="contrast-columns">
+          <div>
+            <span class="contrast-col-label">Tab 04 · Google Apps Script (Code-Based Automation)</span>
+            <p style="font-size:14.5px; margin:0;">Open at <code>script.google.com</code> (or via <code>Extensions &gt; Apps Script</code> in Google Sheets). Best when you want custom spreadsheet logic, folder checks, and time-driven triggers maintained in code.</p>
+          </div>
+          <div>
+            <span class="contrast-col-label">Tab 05 · Google Workspace Studio (Visual AI Workflows)</span>
+            <p style="font-size:14.5px; margin:0;">Open at <code>studio.workspace.google.com</code> (subject to Workspace plan or Google Workspace Experiments eligibility). Best when you want a visual multi-step workflow combining triggers, Gemini steps, and draft outputs.</p>
+          </div>
+        </div>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 06 AUTOMATION TRACK",
+          title: "Choose one automation track",
+          bodyHtml: `
+            <div class="option-list">
+              <button type="button" class="choice-row ${isScript ? "active" : ""}" data-track="script">
+                <span class="radio-dot"></span>
+                <span><strong>Track A — Google Apps Script (Tab 04):</strong> Generate a safe read-only folder check snippet, reference script outline, and setup guide.</span>
+              </button>
+              <button type="button" class="choice-row ${!isScript ? "active" : ""}" data-track="studio">
+                <span class="radio-dot"></span>
+                <span><strong>Track B — Google Workspace Studio (Tab 05):</strong> Generate a visual workflow blueprint and draft-only setup guide.</span>
+              </button>
+            </div>
+          `
+        })}
+
+        ${renderWorkWithGemini({
+          label: "WORK WITH GEMINI · TAB 01",
+          guideHtml: isScript
+            ? "Copy this prompt into <strong>Tab 01 (Gemini)</strong> to generate your Apps Script reference code and <strong>Guide 06A</strong>, then save the guide in <code>02_Build_Resources</code>."
+            : "Copy this prompt into <strong>Tab 01 (Gemini)</strong> to generate your Workspace Studio workflow outline and <strong>Guide 06B</strong>, then save the guide in <code>02_Build_Resources</code>.",
+          promptText: isScript ? appsScriptGeneratorPrompt : studioGeneratorPrompt,
+          copyBtnId: "copyAutoGenBtn",
+          btnLabel: "Copy Prompt ↗",
+          secondary: true
+        })}
+
+        ${renderYourTurn({
+          label: isScript ? "YOUR TURN · TAB 04 / APPS SCRIPT" : "YOUR TURN · TAB 05 / WORKSPACE STUDIO",
+          title: "Perform one controlled test",
+          bodyHtml: isScript ? `<p>Open <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer">Apps Script</a> and create a dedicated test project. Review only the read-only testFolderCheck function. Supply the workshop root folder ID from its Drive URL, save, review requested permissions, and run the test function only if you understand and accept them. Inspect the execution log for the expected subfolders. Do not run the implementation script or enable triggers.</p>` : `<p>Open <a href="https://studio.workspace.google.com/" target="_blank" rel="noopener noreferrer">Workspace Studio</a>. Create or inspect a dedicated test flow with an available starter, processing or Gemini step, and non-sending output. Test using synthetic information only if the interface supports a safe isolated test. Do not activate a recurring flow or send messages.</p>`
+        })}
+        <p>If access, permissions or time prevent a safe test, retain the guide and mark the test deferred.</p>
+        <label class="field-question" for="autoTestStatus">Controlled test status</label>
+        <select class="editorial-input" id="autoTestStatus">${["Not yet tested","Test completed","Test attempted; adjustment needed","Test deferred"].map(v => `<option ${state.automationTestStatus === v ? "selected" : ""}>${v}</option>`).join("")}</select>
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Save and capture your automation reference notes",
+          promptText: "Verify the actual test output against your expected result, note any access or configuration issues, and save the generated guide and implementation resources in <code>02_Build_Resources</code>. Capture your observations below.",
+          innerHtml: `
+            <div class="field-block" style="margin-top:0;">
+              <label class="field-question" for="cap6Input">Captured Apps Script / Workspace Studio reference notes:</label>
+              <textarea class="editorial-textarea compact" id="cap6Input" placeholder="Paste key notes from your generated setup guide for 02_Build_Resources...">${escapeHtml(state.capturedStep6)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "Configuring recurring time-driven triggers in Google Apps Script (Tab 04) or activating a scheduled flow in Google Workspace Studio (Tab 05) is an optional implementation step you perform after the workshop once you’re ready to use the workflow regularly.",
+          detailSummary: "Optional post-workshop automation rollout details",
+          detailHtml: "Keep original source files intact, test any script or Studio flow on sample data first, and require human review before sending external communications."
+        })}
+      `;
+
+      container.querySelectorAll(".option-list .choice-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.automationTrack !== btn.dataset.track) { state.automationTestStatus = "Not yet tested"; state.capturedStep6 = ""; }
+          state.automationTrack = btn.dataset.track;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("copyAutoGenBtn").addEventListener("click", () => {
+        const promptToCopy = isScript ? appsScriptGeneratorPrompt : studioGeneratorPrompt;
+        copyText(promptToCopy, isScript ? "Apps Script prompt copied!" : "Workspace Studio prompt copied!");
+      });
+
+      document.getElementById("autoTestStatus").addEventListener("change", e => { state.automationTestStatus = e.target.value; saveState(); });
+      document.getElementById("cap6Input").addEventListener("input", (e) => {
+        state.capturedStep6 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 7: Use AI for synthesis, not routine busywork */
+    function renderStep7(container, sc) {
+      const modelName = getModelName(sc);
+
+      setOrientation(
+        "This Sidecar",
+        "Steps 01–06 notes",
+        "Clear boundary & one recommendation"
+      );
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 07</span>
+        <h1 class="step-heading">Use AI for synthesis, not routine busywork</h1>
+        <p>Keep routine tracking, completion status, and hold rules clear and structured in your tracker and folders, while saving Gemini for summarizing notes, spotting evidence-backed patterns, and drafting options for human review in your <strong>${escapeHtml(modelName)}</strong> workflow.</p>
+
+        <div class="contrast-columns">
+          <div>
+            <span class="contrast-col-label">Unstructured or repetitive handling</span>
+            <p style="font-size:14.5px; color:var(--scarpa-flow); margin:0;">Re-reading raw notes without a clear completion rule, mixing unresolved items into routine follow-ups, or generating long summaries nobody acts on.</p>
+          </div>
+          <div>
+            <span class="contrast-col-label">Clear rules + focused synthesis</span>
+            <p style="font-size:14.5px; margin:0;">Keep status and hold rules explicit in your tracker and folders, and use Gemini to organize takeaways and draft one focused recommendation for human review.</p>
+          </div>
+        </div>
+
+        <span class="eyebrow-label">Where to draw the line</span>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Structured Rules &amp; Records</th>
+                <th>Gemini Synthesis (Drafts &amp; Takeaways)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Track completion status and HOLD flags in Google Sheets</td>
+                <td>Summarize customer feedback and spot recurring themes</td>
+              </tr>
+              <tr>
+                <td>Separate raw uploads, working files, reviewed records, and approved briefs</td>
+                <td>Draft tailored follow-up messages for eligible items</td>
+              </tr>
+              <tr>
+                <td>Maintain human review before any external action</td>
+                <td>Propose one concise, evidence-backed recommendation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 07 RECOMMENDATION",
+          title: "Write one concrete recommendation to carry into your plan",
+          bodyHtml: `
+            <div class="field-block" style="margin-top:4px;">
+              <label class="field-question" for="oneRecInput">What is one specific check or update you want to recommend from this workflow?</label>
+              <textarea class="editorial-textarea compact" id="oneRecInput" placeholder="${escapeHtml(sc.defaultRec)}">${escapeHtml(state.oneRecommendation)}</textarea>
+            </div>
+          `
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Confirm your synthesis boundary and recommendation",
+          promptText: "Your recommendation above saves automatically and appears in Section 07 of your exported plan.",
+          innerHtml: `
+            <div class="callout-note" style="margin-top:0;">
+              <span class="callout-kicker">Current Recommendation</span>
+              <strong id="step7RecLive">${escapeHtml(state.oneRecommendation.trim() || "No recommendation captured yet.")}</strong>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "After the workshop, you can refine which steps stay manual, which records are exported from your tools, and whether any optional automation is added once your manual flow is steady.",
+          detailSummary: "Optional future refinement note",
+          detailHtml: "Start with simple, reliable manual steps and clear review checkpoints before adding recurring scripts or automated workflows."
+        })}
+      `;
+
+      document.getElementById("oneRecInput").addEventListener("input", (e) => {
+        state.oneRecommendation = e.target.value;
+        saveState();
+        const recEl = document.getElementById("step7RecLive");
+        if (recEl) {
+          recEl.textContent = state.oneRecommendation.trim() || "No recommendation captured yet.";
+        }
+      });
+    }
+
+    /* STEP 8: Assign ownership and export your plan */
+    function renderStep8(container, sc) {
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const audName = getAudienceName(sc);
+      const triggerText = getTriggerText(sc);
+      const completeRule = getCompleteRuleText(sc);
+      const dataSources = getDataSourcesText(sc);
+      const handoffTarget = HANDOFF_TARGETS[state.handoffTargetIdx] || HANDOFF_TARGETS[0];
+
+      const recText = state.oneRecommendation.trim() || "No recommendation captured yet.";
+      const ownerText = state.actionOwner.trim() || "Not yet assigned.";
+      const reviewerText = state.actionReviewer.trim() || "Not yet assigned.";
+
+      setOrientation(
+        "This Sidecar",
+        "Your workshop notes & drafts",
+        "Exportable plan for your Workspace"
+      );
+
+      const step3Summary = state.capturedStep3.trim() || "No results captured yet.";
+
+      const step4Summary = state.capturedStep4.trim() || "No results captured yet.";
+
+      const step5Summary = state.capturedStep5.trim() || "No results captured yet.";
+
+      const step6Summary = state.capturedStep6.trim() || "No results captured yet.";
+
+      const fullTree = getFolderLayoutText(sc, handoffTarget);
+      const appsConfigLine = WORKSPACE_APPS.map(a => "Tab " + a.tab + ": " + a.name + " (" + a.url + ")").join(" · ");
+
+      const downloadBtnLabel = state.exportFormat === "doc"
+        ? "Download Word File (.doc)"
+        : state.exportFormat === "md"
+          ? "Download Markdown (.md)"
+          : "Download Plain Text (.txt)";
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 08</span>
+        <h1 class="step-heading">Assign ownership and export your plan</h1>
+        <p>Assign who owns the check and who reviews before anything goes live, choose your preferred export format, and download or copy your plan to use in your own Google Workspace.</p>
+
+        ${renderYourTurn({
+          label: "YOUR TURN · STEP 08 OWNER & REVIEWER",
+          title: "Name your Action Owner and Reviewer",
+          bodyHtml: `
+            <div class="two-col-inputs" style="margin-top:4px;">
+              <div>
+                <label class="field-question" for="ownerInput">Action Owner (prepares &amp; checks the step)</label>
+                <input class="editorial-input" id="ownerInput" type="text" placeholder="${escapeHtml(sc.defaultOwner)}" value="${escapeHtml(state.actionOwner)}" />
+              </div>
+              <div>
+                <label class="field-question" for="reviewerInput">Reviewer (approves before external use)</label>
+                <input class="editorial-input" id="reviewerInput" type="text" placeholder="${escapeHtml(sc.defaultReviewer)}" value="${escapeHtml(state.actionReviewer)}" />
+              </div>
+            </div>
+          `
+        })}
+
+        ${renderCheckAndCapture({
+          label: "CHECK & CAPTURE",
+          title: "Choose format and export your plan",
+          promptText: "Pick your preferred file format below, then download or copy your completed plan.",
+          innerHtml: `
+            <div class="field-block" style="margin-top:4px;">
+              <span class="field-question">Export format</span>
+              <div class="format-picker">
+                <button type="button" class="fmt-choice ${state.exportFormat === "doc" ? "active" : ""}" data-fmt="doc">Word (.doc)</button>
+                <button type="button" class="fmt-choice ${state.exportFormat === "md" ? "active" : ""}" data-fmt="md">Markdown (.md)</button>
+                <button type="button" class="fmt-choice ${state.exportFormat === "other" ? "active" : ""}" data-fmt="other">Other (.txt)</button>
+              </div>
+            </div>
+
+            <article class="plan-sheet" id="blueprintArtifact">
+              <div class="bp-header">
+                <div class="bp-kicker">Put Google Workspace to Work</div>
+                <div class="bp-sub">My Post-Sale Feedback &amp; Workflow Action Plan</div>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">01 / Pathway &amp; workspace configuration</div>
+                <p><strong>Selected pathway:</strong> ${escapeHtml(sc.name)} · ${escapeHtml(modelName)} (${escapeHtml(sc.persona)})</p>
+                <p><strong>Available sample kit:</strong> ${escapeHtml(kit.businessName)} (<code>${escapeHtml(kit.zipHref)}</code>)</p>
+                <p><strong>Customer audience:</strong> ${escapeHtml(audName)}</p>
+                <p><strong>Post-sale trigger note:</strong> ${escapeHtml(triggerText)}</p>
+                <p><strong>Record &amp; note sources:</strong> ${escapeHtml(dataSources)}</p>
+                <p><strong>Workshop applications:</strong> ${escapeHtml(appsConfigLine)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">02 / Completion &amp; hold rule + Drive folder structure</div>
+                <p>${escapeHtml(completeRule)}</p>
+                <div class="tree-block">${escapeHtml(fullTree)}</div>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">03 / Sample kit, working tracker &amp; Guide 03 notes</div>
+                <p style="white-space:pre-wrap;">${escapeHtml(step3Summary)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">04 / Eventual workflow tools &amp; draft brief notes</div>
+                <p><strong>Tools in eventual workflow:</strong> ${escapeHtml(state.selectedTools.join(", ") || "Google Sheets, Google Drive, Google Docs, Gemini")}</p>
+                <p><strong>Review handoff path:</strong> ${escapeHtml(handoffTarget)}</p>
+                <p style="white-space:pre-wrap; margin-top:8px;">${escapeHtml(step4Summary)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">05 / Three-case walkthrough notes</div>
+                <p style="white-space:pre-wrap;">${escapeHtml(step5Summary)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">06 / Automation reference notes (Apps Script / Workspace Studio)</div>
+                <p style="white-space:pre-wrap;">${escapeHtml(step6Summary)}</p><p>Controlled test: ${escapeHtml(state.automationTestStatus)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">07 / Recommendation, owner &amp; reviewer</div>
+                <p><strong>Recommendation:</strong> ${escapeHtml(recText)}</p>
+                <p><strong>Action Owner:</strong> ${escapeHtml(ownerText)}</p>
+                <p><strong>Reviewer:</strong> ${escapeHtml(reviewerText)}</p>
+              </div>
+
+              <div class="bp-sec">
+                <div class="bp-sec-title">08 / Repeatable workflow &amp; next steps</div>
+                <ul class="editorial-list" style="margin-bottom:0;">
+                  <li><strong>01 / Pathway &amp; Workspace Tabs:</strong> Open Gemini (<code>gemini.google.com</code>), Google Drive (<code>drive.google.com</code>), Google Sheets (<code>sheets.google.com</code>), Google Apps Script (<code>script.google.com</code>), and Google Workspace Studio (<code>studio.workspace.google.com</code>).</li>
+                  <li><strong>02 / Rules &amp; Folders:</strong> Apply your completion/hold rule and organize files across <code>00_Upload_Raw_Data</code>, <code>00-1_Processing</code>, <code>01_Incoming_Data</code>, <code>02_Build_Resources</code>, and <code>03_Approved_Briefs</code>.</li>
+                  <li><strong>03 / Clean Tracker &amp; Draft Follow-Up:</strong> Prepare the six-column tracker in Google Sheets (<code>01_Incoming_Data</code>), keep unresolved issues on HOLD, and save reusable guides in <code>02_Build_Resources</code>.</li>
+                  <li><strong>04 / Evidence-Backed Brief:</strong> Synthesize patterns, supporting evidence, hypotheses, and verification checks into a draft brief for human review.</li>
+                  <li><strong>05–08 / Verify, Automate Carefully &amp; Review:</strong> Validate rules on sample cases first, add optional Apps Script or Workspace Studio steps when ready, and require Reviewer approval before publishing or sending externally.</li>
+                </ul>
+              </div>
+
+              <div class="bp-footer">Created with RJ’s Interactive Workshop Sidecar · AIICON 2027 · <a href="https://rjlewis.me" target="_blank" rel="noopener noreferrer">https://rjlewis.me</a></div>
+            </article>
+
+            <div class="cta-pair">
+              <button type="button" class="primary-cta" id="downloadPlanBtn">${downloadBtnLabel}</button>
+              <button type="button" class="secondary-cta" id="copyBpBtn">Copy Plan Text</button>
+            </div>
+          `
+        })}
+
+        ${renderForLater({
+          label: "FOR LATER · IMPLEMENTATION NOTE",
+          bodyHtml: "You can return to this Sidecar anytime after the session to refine your notes, export an updated plan, and implement recurring steps in your own Google Workspace at your own pace.",
+          detailSummary: "Optional post-session implementation reminder",
+          detailHtml: "Keep human approval on external communications and test any new workflow steps on a small set of records before rolling them out broadly."
+        })}
+      `;
+
+      document.getElementById("ownerInput").addEventListener("input", (e) => {
+        state.actionOwner = e.target.value;
+        saveState();
+        updateOwnerReviewerLive();
+      });
+
+      document.getElementById("reviewerInput").addEventListener("input", (e) => {
+        state.actionReviewer = e.target.value;
+        saveState();
+        updateOwnerReviewerLive();
+      });
+
+      container.querySelectorAll(".fmt-choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.exportFormat = btn.dataset.fmt;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("copyBpBtn").addEventListener("click", () => {
+        copyText(buildBlueprintMarkdown(), "Plan copied to clipboard!");
+      });
+
+      document.getElementById("downloadPlanBtn").addEventListener("click", () => {
+        downloadSelectedFormat();
+      });
+    }
+
+    function updateOwnerReviewerLive() {
+      const sc = getScenario();
+      const art = document.getElementById("blueprintArtifact");
+      if (!art) return;
+      const secs = art.querySelectorAll(".bp-sec");
+      if (secs[6]) {
+        const recText = state.oneRecommendation.trim() || "No recommendation captured yet.";
+        const ownerText = state.actionOwner.trim() || "Not yet assigned.";
+        const reviewerText = state.actionReviewer.trim() || "Not yet assigned.";
+        secs[6].innerHTML = `
+          <div class="bp-sec-title">07 / Recommendation, owner &amp; reviewer</div>
+          <p><strong>Recommendation:</strong> ${escapeHtml(recText)}</p>
+          <p><strong>Action Owner:</strong> ${escapeHtml(ownerText)}</p>
+          <p><strong>Reviewer:</strong> ${escapeHtml(reviewerText)}</p>
+        `;
+      }
+    }
+
+    function downloadSelectedFormat() {
+      const md = buildBlueprintMarkdown();
+      let blob;
+      let filename;
+
+      if (state.exportFormat === "doc") {
+        const artifactHtml = document.getElementById("blueprintArtifact").innerHTML;
+        const wordDoc = [
+          "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>",
+          "<head><meta charset='utf-8'><title>Put Google Workspace to Work Plan</title>",
+          "<style>body{font-family:Calibri,Arial,sans-serif;color:#09154d;line-height:1.5;} h1,h2,h3{color:#09154d;} table{border-collapse:collapse;width:100%;} th,td{border:1px solid #bcb9d0;padding:6px 8px;text-align:left;} pre{background:#f5f5f5;padding:8px;} a{color:#09154d;}</style>",
+          "</head><body>" + artifactHtml + "</body></html>"
+        ].join("");
+        blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), wordDoc], { type: "application/msword;charset=utf-8" });
+        filename = "put-google-workspace-to-work-plan.doc";
+      } else if (state.exportFormat === "md") {
+        blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        filename = "put-google-workspace-to-work-plan.md";
+      } else {
+        blob = new Blob([md.replace(/[#*`]/g, "")], { type: "text/plain;charset=utf-8" });
+        filename = "put-google-workspace-to-work-plan.txt";
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded " + filename);
+    }
+
+    function buildBlueprintMarkdown() {
+      const sc = getScenario();
+      const modelName = getModelName(sc);
+      const kit = SAMPLE_KITS[sc.id] || SAMPLE_KITS.service;
+      const audName = getAudienceName(sc);
+      const triggerText = getTriggerText(sc);
+      const completeRule = getCompleteRuleText(sc);
+      const dataSources = getDataSourcesText(sc);
+      const handoffTarget = HANDOFF_TARGETS[state.handoffTargetIdx] || HANDOFF_TARGETS[0];
+
+      const recText = state.oneRecommendation.trim() || "No recommendation captured yet.";
+      const ownerText = state.actionOwner.trim() || "Not yet assigned.";
+      const reviewerText = state.actionReviewer.trim() || "Not yet assigned.";
+
+      const step3Summary = state.capturedStep3.trim() || "No results captured yet.";
+
+      const step4Summary = state.capturedStep4.trim() || "No results captured yet.";
+
+      const step5Summary = state.capturedStep5.trim() || "No results captured yet.";
+
+      const step6Summary = state.capturedStep6.trim() || "No results captured yet.";
+
+      const appsConfigLine = WORKSPACE_APPS.map(a => "Tab " + a.tab + ": " + a.name + " (" + a.url + " — " + a.description + ")").join(" · ");
+
+      return [
+        "# Put Google Workspace to Work — My Post-Sale Feedback & Workflow Action Plan",
+        "",
+        "## 01 / Pathway & workspace configuration",
+        "- **Selected pathway:** " + sc.name + " · " + modelName + " (" + sc.persona + ")",
+        "- **Available sample kit:** " + kit.businessName + " (" + kit.zipHref + ")",
+        "- **Customer audience:** " + audName,
+        "- **Post-sale trigger note:** " + triggerText,
+        "- **Record & note sources:** " + dataSources,
+        "- **Workshop applications:** " + appsConfigLine,
+        "",
+        "## 02 / Completion & hold rule + Drive folder structure",
+        completeRule,
+        "- **Folder Layout:** " + sc.sampleFolderRoot + " -> 00_Upload_Raw_Data / 00-1_Processing / 01_Incoming_Data (" + sc.sampleWorkingFile + ") / 02_Build_Resources / 03_Approved_Briefs",
+        "",
+        "## 03 / Sample kit, working tracker & Guide 03 notes",
+        step3Summary,
+        "",
+        "## 04 / Eventual workflow tools & draft brief notes",
+        "- **Tools in eventual workflow:** " + (state.selectedTools.join(", ") || "Google Sheets, Google Drive, Google Docs, Gemini"),
+        "- **Review handoff path:** " + handoffTarget,
+        step4Summary,
+        "",
+        "## 05 / Three-case walkthrough notes",
+        step5Summary,
+        "",
+        "## 06 / Automation reference notes (Apps Script / Workspace Studio)",
+        "Controlled test: " + state.automationTestStatus,
+        step6Summary,
+        "",
+        "## 07 / Recommendation, owner & reviewer",
+        "- **Recommendation:** " + recText,
+        "- **Action Owner:** " + ownerText,
+        "- **Reviewer:** " + reviewerText,
+        "",
+        "## 08 / Repeatable workflow & next steps",
+        "- [ ] **01 / Pathway & Workspace Tabs:** Open Gemini (https://gemini.google.com/), Google Drive (https://drive.google.com/), Google Sheets (https://sheets.google.com/), Google Apps Script (https://script.google.com/), and Google Workspace Studio (https://studio.workspace.google.com/).",
+        "- [ ] **02 / Rules & Folders:** Apply your completion/hold rule and organize files across 00_Upload_Raw_Data, 00-1_Processing, 01_Incoming_Data, 02_Build_Resources, and 03_Approved_Briefs.",
+        "- [ ] **03 / Clean Tracker & Draft Follow-Up:** Prepare the six-column tracker in Google Sheets (01_Incoming_Data), keep unresolved issues on HOLD, and save reusable guides in 02_Build_Resources.",
+        "- [ ] **04 / Evidence-Backed Brief:** Synthesize patterns, supporting evidence, hypotheses, and verification checks into a draft brief for human review.",
+        "- [ ] **05–08 / Verify, Automate Carefully & Review:** Validate rules on sample cases first, add optional Apps Script or Workspace Studio steps when ready, and require Reviewer approval before publishing or sending externally.",
+        "",
+        "---",
+        "Created with RJ’s Interactive Workshop Sidecar · AIICON 2027 · https://rjlewis.me"
+      ].join("\n");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIICON Sidecar · Nobody Reads: Turn That Readable Into a Conversation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* RJ Lewis Digital RTW 2025 Palette */
+    :root {
+      --downriver-federal-blue: #09154d;
+      --purple-heart-iris: #5e48d3;
+      --selago: #eceaf8;
+      --tory-blue-lapis-lazuli: #12598f;
+      --vermilion-coquelicot: #fe4404;
+      --sea-pink-light-coral: #eb8a90;
+      --hibiscus-red-violet: #b52675;
+      --guardsman-red: #b60000;
+      --new-york-pink: #da797f;
+      --stiletto: #99383e;
+      --jazzberry-jam: #a81968;
+      --mamba: #8d8192;
+      --scarpa-flow: #5c4d62;
+      --bianca: #fefaf1;
+      --soapstone: #fffdf8;
+      --lavender-gray: #bcb9d0;
+
+      --font-heading: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Montreux Classic", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bianca);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .step-heading, .intro-title, .workshop-name, .bp-kicker {
+      font-family: var(--font-heading);
+    }
+
+    /* Full-bleed editorial paper container */
+    .editorial-page {
+      width: 100%;
+      max-width: 780px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .editorial-page {
+        padding: 0 36px;
+      }
+    }
+
+    /* Intro Screen — Unboxed Editorial Cover */
+    .intro-cover {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 60px;
+      max-width: 600px;
+    }
+
+    .doodle-cloud {
+      width: 76px;
+      height: auto;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion-coquelicot);
+      margin-bottom: 12px;
+    }
+
+    .intro-title {
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .intro-rule {
+      width: 64px;
+      height: 3px;
+      background: var(--downriver-federal-blue);
+      margin: 0 0 20px;
+    }
+
+    .intro-sub {
+      font-size: 17px;
+      color: var(--scarpa-flow);
+      margin: 0 0 30px;
+      line-height: 1.55;
+    }
+
+    /* Top Editorial Masthead & Numbered Index Rail */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(254, 250, 241, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--downriver-federal-blue);
+      padding: 14px 0 12px;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .workshop-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--downriver-federal-blue);
+    }
+
+    .masthead-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--downriver-federal-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .text-link-btn:hover {
+      color: var(--vermilion-coquelicot);
+    }
+
+    /* Numbered Chapter Index Rail (01 - 07) */
+    .chapter-rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .chapter-steps {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .chap-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mamba);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chap-btn.visited {
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+    }
+
+    .chap-btn.active {
+      color: var(--downriver-federal-blue);
+      font-weight: 700;
+    }
+
+    .chap-ring {
+      position: absolute;
+      inset: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      pointer-events: none;
+    }
+
+    .active-scenario-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--scarpa-flow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+      cursor: pointer;
+    }
+
+    /* Orientation Signpost Strip (Steps 3-7) — Editorial Margin Rule */
+    .signpost-strip {
+      border-bottom: 1px solid var(--lavender-gray);
+      padding: 11px 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .signpost-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .sp-item {
+        flex-direction: column;
+        gap: 1px;
+      }
+    }
+
+    .sp-item {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .sp-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+    }
+
+    .sp-val {
+      color: var(--downriver-federal-blue);
+      font-weight: 500;
+    }
+
+    /* Main Editorial Flow */
+    .content-flow {
+      flex: 1;
+      padding: 24px 0 110px;
+    }
+
+    .hook-line {
+      margin: 0 0 22px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--scarpa-flow);
+      line-height: 1.5;
+    }
+
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion-coquelicot);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step-heading {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 31px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--downriver-federal-blue);
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--lavender-gray);
+      margin: 26px 0;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+      margin: 22px 0 6px;
+      display: block;
+    }
+
+    .eyebrow-sub {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+      margin: 0 0 14px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--downriver-federal-blue);
+    }
+
+    ul.editorial-list {
+      margin: 8px 0 18px;
+      padding-left: 20px;
+      color: var(--downriver-federal-blue);
+    }
+
+    ul.editorial-list li {
+      margin-bottom: 7px;
+    }
+
+    /* Tactile Neo-Editorial Scenario Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .scenario-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .scenario-tile {
+      text-align: left;
+      width: 100%;
+      background: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .scenario-tile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+    }
+
+    .scenario-tile.selected {
+      background: var(--selago);
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+      transform: translate(-2px, -2px);
+    }
+
+    .tile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .tile-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .tile-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple-heart-iris);
+      text-transform: uppercase;
+    }
+
+    .tile-desc {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+      line-height: 1.45;
+    }
+
+    /* Form Fields & Option Rows (Unboxed Editorial Style) */
+    .field-block {
+      margin-top: 20px;
+    }
+
+    .field-question {
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-row {
+      min-height: 46px;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--lavender-gray);
+      background: var(--soapstone);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--downriver-federal-blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.12s ease;
+    }
+
+    .choice-row:hover {
+      border-color: var(--downriver-federal-blue);
+    }
+
+    .choice-row.active {
+      border-color: var(--downriver-federal-blue);
+      background: var(--selago);
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--downriver-federal-blue);
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--downriver-federal-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-row.active .radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion-coquelicot);
+    }
+
+    .editorial-input, .editorial-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: var(--font-body);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+    }
+
+    .editorial-textarea {
+      min-height: 98px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .editorial-textarea.compact {
+      min-height: 68px;
+    }
+
+    .editorial-input:focus, .editorial-textarea:focus {
+      outline: none;
+      box-shadow: 3px 3px 0 var(--purple-heart-iris);
+    }
+
+    /* Margin-Annotated Dialogue & Before/After Contrast */
+    .dialogue-thread {
+      border-left: 2.5px solid var(--downriver-federal-blue);
+      padding-left: 16px;
+      margin: 20px 0;
+    }
+
+    .contrast-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 18px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--lavender-gray);
+      border-bottom: 1px solid var(--lavender-gray);
+    }
+
+    @media (min-width: 640px) {
+      .contrast-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .contrast-col-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-heart-iris);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Copy -> Converse -> Capture -> Keep Inline Rhythm */
+    .rhythm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--scarpa-flow);
+    }
+
+    .rhythm-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--lavender-gray);
+      border-radius: 6px;
+      background: var(--soapstone);
+    }
+
+    .rhythm-pill.is-now {
+      border-color: var(--vermilion-coquelicot);
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+      background: #fff4ef;
+    }
+
+    /* Tactile Index-Card Prompt Slip */
+    .prompt-slip {
+      background: var(--soapstone);
+      border: 2px solid var(--downriver-federal-blue);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 var(--downriver-federal-blue);
+      margin: 14px 0 18px;
+      overflow: hidden;
+    }
+
+    .slip-topbar {
+      background: var(--selago);
+      border-bottom: 1.5px solid var(--downriver-federal-blue);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slip-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--downriver-federal-blue);
+    }
+
+    .slip-copy-btn {
+      background: var(--vermilion-coquelicot);
+      color: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slip-copy-btn:hover {
+      opacity: 0.92;
+    }
+
+    .slip-body {
+      padding: 15px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--downriver-federal-blue);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Storage Checklist */
+    .storage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .storage-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--lavender-gray);
+      border-radius: 8px;
+      background: var(--soapstone);
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--downriver-federal-blue);
+    }
+
+    .check-row.checked {
+      border-color: var(--downriver-federal-blue);
+      background: var(--selago);
+      font-weight: 700;
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--purple-heart-iris);
+      margin: 0;
+    }
+
+    /* Soft Blue-Purple Callout ("Here's what we've established" & "You should see") */
+    .callout-note {
+      background: var(--selago);
+      border: 1px solid rgba(94, 72, 211, 0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 20px;
+      font-size: 14.5px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .callout-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-heart-iris);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Editorial Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1.5px solid var(--downriver-federal-blue);
+      border-radius: 8px;
+    }
+
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    table.editorial-table th {
+      font-family: var(--font-heading);
+      background: var(--selago);
+      padding: 10px 13px;
+      font-weight: 700;
+      color: var(--downriver-federal-blue);
+      border-bottom: 1.5px solid var(--downriver-federal-blue);
+    }
+
+    table.editorial-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--lavender-gray);
+      vertical-align: top;
+      background: var(--soapstone);
+    }
+
+    table.editorial-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Format Picker */
+    .format-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 18px;
+    }
+
+    .fmt-choice {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--lavender-gray);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .fmt-choice.active {
+      border-color: var(--downriver-federal-blue);
+      background: var(--selago);
+      box-shadow: 3px 3px 0 var(--downriver-federal-blue);
+    }
+
+    /* Final Plan Sheet (Step 7) */
+    .plan-sheet {
+      background: var(--soapstone);
+      border: 2px solid var(--downriver-federal-blue);
+      border-radius: 10px;
+      box-shadow: 6px 6px 0 var(--downriver-federal-blue);
+      padding: 22px 20px;
+      margin-top: 12px;
+    }
+
+    .bp-header {
+      border-bottom: 2px solid var(--downriver-federal-blue);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bp-kicker {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--downriver-federal-blue);
+    }
+
+    .bp-sub {
+      font-size: 14px;
+      color: var(--scarpa-flow);
+    }
+
+    .bp-sec {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--lavender-gray);
+    }
+
+    .bp-sec:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .bp-sec-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-heart-iris);
+      margin-bottom: 7px;
+    }
+
+    .tree-block {
+      background: var(--bianca);
+      border: 1px solid var(--lavender-gray);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      margin-top: 6px;
+      color: var(--downriver-federal-blue);
+    }
+
+    .bp-footer {
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mamba);
+      text-align: center;
+    }
+
+    .bp-footer a {
+      color: var(--downriver-federal-blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .bp-footer a:hover {
+      color: var(--vermilion-coquelicot);
+    }
+
+    /* Buttons */
+    .primary-cta {
+      min-height: 48px;
+      border-radius: 9px;
+      border: 2px solid var(--downriver-federal-blue);
+      background: var(--vermilion-coquelicot);
+      color: var(--soapstone);
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 11px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 4px 4px 0 var(--downriver-federal-blue);
+      transition: transform 0.1s ease;
+    }
+
+    .primary-cta:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--downriver-federal-blue);
+    }
+
+    .secondary-cta {
+      min-height: 48px;
+      border-radius: 9px;
+      border: 2px solid var(--downriver-federal-blue);
+      background: var(--soapstone);
+      color: var(--downriver-federal-blue);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 11px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cta-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .cta-pair {
+        flex-direction: row;
+      }
+      .cta-pair > button {
+        flex: 1;
+      }
+    }
+
+    /* Sticky Editorial Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(254, 250, 241, 0.96);
+      backdrop-filter: blur(6px);
+      border-top: 2px solid var(--downriver-federal-blue);
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .bottom-inner {
+        padding: 10px 36px;
+      }
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 9px 18px;
+    }
+
+    .nav-back {
+      background: var(--soapstone);
+      border: 1.5px solid var(--downriver-federal-blue);
+      color: var(--downriver-federal-blue);
+    }
+
+    .nav-next {
+      background: var(--downriver-federal-blue);
+      border: 1.5px solid var(--downriver-federal-blue);
+      color: var(--soapstone);
+      margin-left: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--downriver-federal-blue);
+      color: var(--soapstone);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="editorial-page" id="appShell"></div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const STORAGE_KEY = "aiicon_ws1_editorial_v4";
+
+    const SCENARIOS = {
+      lead_magnet: {
+        id: "lead_magnet",
+        name: "Buyer or Seller Guide",
+        persona: "Realtor",
+        deadReadable: "20-page Buyer or Seller Guide",
+        cardSummary: "A 20-page guide people download and never open.",
+        purposePlaceholder: "e.g., Help prospective buyers understand the buying process and determine if they're ready.",
+        audiencePlaceholder: "e.g., Prospective home buyers and sellers",
+        problemPlaceholder: "e.g., People download the guide, never read it, and ignore generic follow-up emails.",
+        aiOutcomePlaceholder: "e.g., A 3-step readiness summary, blind spots to watch for before making an offer, and questions for our call.",
+        audience: "prospective home buyers and sellers",
+        problem: "People download the guide, never read it, and ignore generic follow-up emails.",
+        outcome: "Prospects get a clear 3-step starting point and you learn what they actually need.",
+        retainFocus: "Their move goal, timeline, financing readiness, blind spots surfaced, and questions for a real conversation.",
+        questionPlaceholder: "For example: whether they need to sell first, their target timeframe, or what has them stuck.",
+        sampleFolderRoot: "Buyer-Seller Guide",
+        sampleWorkingFile: "Lead Follow-Up Tracker.xlsx"
+      },
+      onboarding: {
+        id: "onboarding",
+        name: "Client Intake Packet",
+        persona: "Business Coach",
+        deadReadable: "Client Onboarding Packet",
+        cardSummary: "A long questionnaire clients stall out on before kickoff.",
+        purposePlaceholder: "e.g., Collect the information I need before a client's first appointment.",
+        audiencePlaceholder: "e.g., New coaching clients",
+        problemPlaceholder: "e.g., Clients arrive at kickoff without completing the questionnaire.",
+        aiOutcomePlaceholder: "e.g., A quick readiness summary, a list of missing items before kickoff, and tailored next steps.",
+        audience: "newly signed coaching and consulting clients",
+        problem: "Clients don't read the onboarding packet or finish providing what's needed before kickoff.",
+        outcome: "Clients know their exact next steps and arrive at kickoff ready to work.",
+        retainFocus: "Client answers, missing details, questions needing human follow-up, and completion status.",
+        questionPlaceholder: "For example: their main priority for month one, what they've already tried, or what materials they have ready.",
+        sampleFolderRoot: "Client Onboarding",
+        sampleWorkingFile: "Onboarding Progress.xlsx"
+      },
+      internal: {
+        id: "internal",
+        name: "Time-Off Policy & Form",
+        persona: "Pest Control Service",
+        deadReadable: "Employee Time-Off Policy and Request Form",
+        cardSummary: "An employee handbook nobody checks before asking questions.",
+        purposePlaceholder: "e.g., Help employees determine their eligibility and request time off correctly.",
+        audiencePlaceholder: "e.g., Field technicians and dispatch staff",
+        problemPlaceholder: "e.g., Staff ask repetitive policy questions and leave out route-coverage details.",
+        aiOutcomePlaceholder: "e.g., Eligibility check based on their dates, route-coverage options, and a clean summary ready for approval.",
+        audience: "field technicians and dispatch staff",
+        problem: "Staff ask repetitive policy questions and time-off requests leave out route-coverage details.",
+        outcome: "Requests capture route coverage upfront and move smoothly without back-and-forth.",
+        retainFocus: "Requested dates, route coverage status, policy exceptions, and approval status.",
+        questionPlaceholder: "For example: which days they need off, whether recurring routes are affected, or who can cover.",
+        sampleFolderRoot: "Team Leave & Coverage",
+        sampleWorkingFile: "Leave & Route Coverage.xlsx"
+      },
+      workbook: {
+        id: "workbook",
+        name: "Workshop Handout",
+        persona: "Teacher / Presenter",
+        deadReadable: "Workshop Handout and Slide Packet",
+        cardSummary: "A packet attendees lose track of during a session.",
+        purposePlaceholder: "e.g., Guide attendees through an exercise they can repeat on their own.",
+        audiencePlaceholder: "e.g., Workshop participants and learners",
+        problemPlaceholder: "e.g., Attendees lose their place in static handouts and leave without a clear next step.",
+        aiOutcomePlaceholder: "e.g., Tailored feedback on their draft, spotted gaps in their plan, and a personal action checklist.",
+        audience: "workshop participants and learners",
+        problem: "Attendees lose their place in static handouts and leave without a clear plan for their own work.",
+        outcome: "Participants finish with a tailored plan they can actually use back at their desk.",
+        retainFocus: "Experience level, desired takeaway, captured decisions, and personal next steps.",
+        questionPlaceholder: "For example: their current comfort level, the specific problem they brought in, or what they want to leave with.",
+        sampleFolderRoot: "Workshop Companion",
+        sampleWorkingFile: "Participant Action Plan.xlsx"
+      }
+    };
+
+    const CONTEXT_HABIT_OPTIONS = [
+      {
+        label: "I haven't used AI for this resource yet",
+        interpretation: "you're starting fresh with this specific resource",
+        adaptation: "building a clean conversation flow right from the start instead of dumping a static file into a blank chat"
+      },
+      {
+        label: "I have a prompt that I reuse when I upload the new resource",
+        interpretation: "you already have a go-to prompt, but you're still manually uploading and re-running it each time",
+        adaptation: "turning that repeatable prompt into a guided conversation that captures answers cleanly"
+      },
+      {
+        label: "I have a thread for processing this so I don't have to re-explain everything",
+        interpretation: "you're relying on one long chat thread to hold onto past rules and context",
+        adaptation: "moving established facts and decisions out of a long thread and into a searchable folder structure"
+      },
+      {
+        label: "I have a custom agent, but it burns usage limits and still guesses sometimes",
+        interpretation: "your custom agent is re-reading static files every turn and still guessing between sessions",
+        adaptation: "separating direct file lookups from AI interpretation so new chats recall verified details without burning limits"
+      }
+    ];
+
+    const OUTCOME_OPTIONS = [
+      {
+        label: "A working prompt and outline I can use right away",
+        interpretation: "a practical starting outline you can reuse immediately",
+        adaptation: "your ready-to-copy prompts and conversation flow"
+      },
+      {
+        label: "A clear set of steps I can hand off to someone else",
+        interpretation: "a plain-English handoff guide for your team",
+        adaptation: "clear folder roles and a step-by-step setup checklist"
+      },
+      {
+        label: "A clean structure I can build out over time",
+        interpretation: "a simple foundation you won't outgrow",
+        adaptation: "how your files, records, and AI steps fit together cleanly"
+      }
+    ];
+
+    const STORAGE_PLATFORMS = [
+      "Google Drive",
+      "Microsoft OneDrive / SharePoint",
+      "Zoho WorkDrive",
+      "Dropbox",
+      "Box",
+      "Notion",
+      "Local computer or network folders",
+      "Other"
+    ];
+
+    const EVAL_CHECKS = [
+      "It stayed focused instead of turning into a heavy project tracker.",
+      "It adapted to my answers—or challenged assumptions—instead of following a rigid form.",
+      "I walked away with a clear next step.",
+      "Typing \"End test\" cleanly summarized only the details worth keeping."
+    ];
+
+    function getDefaultState() {
+      return {
+        started: false,
+        step: 1,
+        scenarioId: "onboarding",
+        customPurpose: "",
+        customAudience: "",
+        customProblem: "",
+        comfortIdx: 0,
+        outcomeIdx: 0,
+        audienceQuestionNote: "",
+        capturedStep3: "",
+        selectedStorage: ["Google Drive"],
+        capturedStep4: "",
+        evalChecked: [false, false, false, false],
+        capturedStep5: "",
+        aiExpectedOutcome: "",
+        exportFormat: "doc"
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const merged = { ...getDefaultState(), ...parsed };
+        if (merged.comfortIdx >= CONTEXT_HABIT_OPTIONS.length) merged.comfortIdx = 0;
+        if (merged.outcomeIdx >= OUTCOME_OPTIONS.length) merged.outcomeIdx = 0;
+        return merged;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, msg = "Copied to clipboard") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    function getScenario() {
+      return SCENARIOS[state.scenarioId] || SCENARIOS.onboarding;
+    }
+
+    function getResourceName(sc) {
+      return sc.deadReadable;
+    }
+
+    function getPurposeText(sc) {
+      return state.customPurpose.trim() || sc.outcome;
+    }
+
+    function getAudienceName(sc) {
+      return state.customAudience.trim() || sc.audience;
+    }
+
+    function getProblemText(sc) {
+      return state.customProblem.trim() || sc.problem;
+    }
+
+    function render() {
+      const shell = document.getElementById("appShell");
+
+      if (!state.started) {
+        shell.innerHTML = `
+          <div class="intro-cover">
+            <svg class="doodle-cloud" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M28 45C17 45 11 38 12 29C13 21 20 16 28 17C31 9 41 5 51 8C58 4 69 6 73 14C82 14 89 20 89 29C89 38 82 45 72 45H28Z" stroke="#fe4404" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="84" cy="54" r="4" stroke="#fe4404" stroke-width="2.2"/>
+              <circle cx="95" cy="63" r="2.6" stroke="#fe4404" stroke-width="2"/>
+            </svg>
+            <div class="intro-kicker">RJ'S INTERACTIVE WORKSHOP SIDECAR: Your AIICON workshop companion.</div>
+            <h1 class="intro-title">Nobody Reads: Turn that Readable into a conversation!</h1>
+            <div class="intro-rule"></div>
+            <p class="intro-sub">Load this page on your mobile device or in a smaller window side-by-side with your main browser window.</p>
+            <div>
+              <button type="button" class="primary-cta" id="startBtn">Start Workshop →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("startBtn").addEventListener("click", () => {
+          state.started = true;
+          state.step = 1;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      const sc = getScenario();
+      const totalSteps = 7;
+      const showOrientation = state.step >= 3;
+
+      const railHtml = Array.from({ length: totalSteps }, (_, i) => {
+        const num = i + 1;
+        const isActive = num === state.step;
+        const isVisited = num < state.step;
+        return `
+          <button type="button" class="chap-btn ${isActive ? "active" : ""} ${isVisited ? "visited" : ""}" data-jump="${num}" aria-label="Step ${num}">
+            0${num}
+            ${isActive ? `
+              <svg class="chap-ring" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+                <path d="M5 17C4 9 12 4 21 4C31 4 37 10 36 17C35 24 27 28 18 28C10 28 5 23 6 16" stroke="#fe4404" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            ` : ""}
+          </button>
+        `;
+      }).join("");
+
+      shell.innerHTML = `
+        <header class="masthead">
+          <div class="masthead-top">
+            <div class="workshop-name">Nobody Reads: Turn That Readable Into a Conversation</div>
+            <div class="masthead-links">
+              <button class="text-link-btn" id="jumpPlanBtn" type="button">Plan</button>
+              <button class="text-link-btn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="chapter-rail">
+            <div class="chapter-steps">${railHtml}</div>
+            <span class="active-scenario-tag" id="laneBadge" title="Back to Step 1">${sc.name} · ${sc.persona}</span>
+          </div>
+        </header>
+
+        ${showOrientation ? `<section class="signpost-strip" id="orientationBar"></section>` : ""}
+
+        <main class="content-flow" id="stepContainer"></main>
+
+        <footer class="bottom-bar" aria-label="Step Navigation">
+          <div class="bottom-inner">
+            <button class="nav-btn nav-back" id="prevBtn" type="button">← Back</button>
+            <button class="nav-btn nav-next" id="nextBtn" type="button">${state.step === totalSteps ? "Copy Plan ✓" : "Next Step →"}</button>
+          </div>
+        </footer>
+      `;
+
+      const container = document.getElementById("stepContainer");
+
+      if (state.step === 1) renderStep1(container, sc);
+      if (state.step === 2) renderStep2(container, sc);
+      if (state.step === 3) renderStep3(container, sc);
+      if (state.step === 4) renderStep4(container, sc);
+      if (state.step === 5) renderStep5(container, sc);
+      if (state.step === 6) renderStep6(container, sc);
+      if (state.step === 7) renderStep7(container, sc);
+
+      shell.querySelectorAll(".chap-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.step = Number(btn.dataset.jump);
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.step > 1) {
+          state.step--;
+        } else {
+          state.started = false;
+        }
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (state.step < totalSteps) {
+          state.step++;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          copyText(buildBlueprintMarkdown(), "Full plan copied!");
+        }
+      });
+
+      document.getElementById("laneBadge").addEventListener("click", () => {
+        state.step = 1;
+        saveState();
+        render();
+      });
+
+      document.getElementById("jumpPlanBtn").addEventListener("click", () => {
+        state.step = 7;
+        saveState();
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state = getDefaultState();
+        saveState();
+        render();
+        showToast("Sidecar reset");
+      });
+    }
+
+    function setOrientation(working, starting, walkingAway) {
+      const bar = document.getElementById("orientationBar");
+      if (!bar) return;
+      bar.innerHTML = `
+        <div class="sp-item">
+          <span class="sp-key">Working In</span>
+          <span class="sp-val">${working}</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-key">Starting From</span>
+          <span class="sp-val">${starting}</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-key">Walking Away With</span>
+          <span class="sp-val">${walkingAway}</span>
+        </div>
+      `;
+    }
+
+    function renderRhythmBar(activePhase) {
+      const phases = ["Copy", "Converse", "Capture", "Keep"];
+      return `
+        <div class="rhythm-bar" aria-label="Workshop Workflow Rhythm">
+          ${phases.map((ph, i) => `
+            <span class="rhythm-pill ${ph === activePhase ? "is-now" : ""}">${ph}</span>
+            ${i < phases.length - 1 ? `<span>→</span>` : ""}
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* STEP 1: Find Your Readable */
+    function renderStep1(container, sc) {
+      const resName = getResourceName(sc);
+      const audName = getAudienceName(sc);
+
+      const cardsHtml = Object.values(SCENARIOS).map(item => {
+        const isSel = item.id === state.scenarioId;
+        return `
+          <button type="button" class="scenario-tile ${isSel ? "selected" : ""}" data-id="${item.id}">
+            <div class="tile-header">
+              <span class="tile-title">${item.name}</span>
+              <span class="tile-role">${item.persona}</span>
+            </div>
+            <div class="tile-desc">${item.cardSummary}</div>
+          </button>
+        `;
+      }).join("");
+
+      const purposeDetail = state.customPurpose.trim()
+        ? ` designed to <strong>${escapeHtml(state.customPurpose.trim())}</strong>`
+        : "";
+
+      container.innerHTML = `
+        <p class="hook-line">Stop trying to make people read your 20-page guide/checklist and your 2-hour questionnaire.</p>
+
+        <span class="chapter-num">Step 01</span>
+        <h1 class="step-heading">Which resource are we working on today?</h1>
+        <p>Pick the example closest to a process you want to improve. Everything we build over the next few steps will adapt to what you choose here.</p>
+
+        <span class="eyebrow-label">Pick your readable</span>
+        <div class="scenario-grid">${cardsHtml}</div>
+
+        <hr class="section-divider" />
+
+        <span class="eyebrow-label" style="margin-top:0;">${escapeHtml(sc.name)} · ${escapeHtml(sc.persona)}</span>
+        <p class="eyebrow-sub">Customize these details for your own resource, or leave them blank.</p>
+
+        <div class="field-block" style="margin-top:0;">
+          <label class="field-question" for="customPurposeInput">If you have a specific resource in mind, what is it supposed to help someone do?</label>
+          <textarea class="editorial-textarea compact" id="customPurposeInput" placeholder="${escapeHtml(sc.purposePlaceholder)}">${escapeHtml(state.customPurpose)}</textarea>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="customAudInput">Who is it for?</label>
+          <input class="editorial-input" id="customAudInput" type="text" placeholder="${escapeHtml(sc.audiencePlaceholder)}" value="${escapeHtml(state.customAudience)}" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="customProbInput">What's not working about it right now?</label>
+          <textarea class="editorial-textarea compact" id="customProbInput" placeholder="${escapeHtml(sc.problemPlaceholder)}">${escapeHtml(state.customProblem)}</textarea>
+        </div>
+
+        <div class="callout-note" id="step1Summary">
+          <span class="callout-kicker">Here’s what we’ve established</span>
+          We’re turning a <strong>${escapeHtml(resName)}</strong>${purposeDetail} into a guided conversation for <strong>${escapeHtml(audName)}</strong>. Next, let’s see how two targeted questions change what someone gets out of a resource.
+        </div>
+      `;
+
+      container.querySelectorAll(".scenario-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.scenarioId = btn.dataset.id;
+          saveState();
+          render();
+        });
+      });
+
+      const updateStep1Live = () => {
+        const curSc = getScenario();
+        const box = document.getElementById("step1Summary");
+        const pDetail = state.customPurpose.trim()
+          ? ` designed to <strong>${escapeHtml(state.customPurpose.trim())}</strong>`
+          : "";
+        if (box) {
+          box.innerHTML = `
+            <span class="callout-kicker">Here’s what we’ve established</span>
+            We’re turning a <strong>${escapeHtml(getResourceName(curSc))}</strong>${pDetail} into a guided conversation for <strong>${escapeHtml(getAudienceName(curSc))}</strong>. Next, let’s see how two targeted questions change what someone gets out of a resource.
+          `;
+        }
+      };
+
+      document.getElementById("customPurposeInput").addEventListener("input", (e) => {
+        state.customPurpose = e.target.value;
+        saveState();
+        updateStep1Live();
+      });
+
+      document.getElementById("customAudInput").addEventListener("input", (e) => {
+        state.customAudience = e.target.value;
+        saveState();
+        updateStep1Live();
+      });
+
+      document.getElementById("customProbInput").addEventListener("input", (e) => {
+        state.customProblem = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 2: Start with a Conversation, Not a Document */
+    function renderStep2(container, sc) {
+      const habit = CONTEXT_HABIT_OPTIONS[state.comfortIdx] || CONTEXT_HABIT_OPTIONS[0];
+      const outcome = OUTCOME_OPTIONS[state.outcomeIdx] || OUTCOME_OPTIONS[0];
+      const resName = getResourceName(sc);
+      const audName = getAudienceName(sc);
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 02</span>
+        <h1 class="step-heading">Start with a conversation, not a document</h1>
+        <p>Instead of giving someone everything you think they need to know, ask a few purposeful questions to discover what they actually need.</p>
+        <p><strong>Let’s experience that right now.</strong> Imagine I gave you a 20-page guide covering everything we’re learning today. How much of it would actually be relevant to you?</p>
+        <p>Instead, let me ask you two questions.</p>
+
+        <div class="dialogue-thread">
+          <div class="field-block" style="margin-top:0;">
+            <span class="field-question">How are you handling AI and context for this resource right now?</span>
+            <div class="option-list">
+              ${CONTEXT_HABIT_OPTIONS.map((opt, idx) => `
+                <button type="button" class="choice-row ${state.comfortIdx === idx ? "active" : ""}" data-q="comfort" data-idx="${idx}">
+                  <span class="radio-dot"></span>
+                  <span>${opt.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="field-question">What would be most useful for you to leave with today?</span>
+            <div class="option-list">
+              ${OUTCOME_OPTIONS.map((opt, idx) => `
+                <button type="button" class="choice-row ${state.outcomeIdx === idx ? "active" : ""}" data-q="outcome" data-idx="${idx}">
+                  <span class="radio-dot"></span>
+                  <span>${opt.label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-note">
+          <span class="callout-kicker">Here’s what we’ve established</span>
+          I now know <strong>${habit.interpretation}</strong>, and that <strong>${outcome.interpretation}</strong> would be most useful to you. Two questions gave me enough context to tailor what follows—without asking you to read a single page.
+        </div>
+
+        <div class="contrast-columns">
+          <div>
+            <span class="contrast-col-label">Without those two questions</span>
+            <p style="font-size:14.5px; color:var(--scarpa-flow); margin:0;">Everyone gets the exact same 20-page guide or long form—forced to hunt for the two parts that apply to them while you learn nothing about why they showed up.</p>
+          </div>
+          <div>
+            <span class="contrast-col-label">With those two questions</span>
+            <p style="font-size:14.5px; margin:0;">We focus on ${habit.adaptation} and organize your final plan around ${outcome.adaptation}.</p>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="audQInput">Now think about your ${escapeHtml(resName)} for ${escapeHtml(audName)}: What do you need to know about the person using it before deciding what information to give them?</label>
+          <textarea class="editorial-textarea" id="audQInput" placeholder="${escapeHtml(sc.questionPlaceholder)}">${escapeHtml(state.audienceQuestionNote)}</textarea>
+        </div>
+        <p style="font-size:14px; color:var(--scarpa-flow); margin-top:10px;">Hold onto that answer—we’ll use it right now as you outline your conversation in your AI tool.</p>
+      `;
+
+      container.querySelectorAll(".choice-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          if (btn.dataset.q === "comfort") state.comfortIdx = idx;
+          if (btn.dataset.q === "outcome") state.outcomeIdx = idx;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("audQInput").addEventListener("input", (e) => {
+        state.audienceQuestionNote = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 3: Design the Conversation */
+    function renderStep3(container, sc) {
+      const resName = getResourceName(sc);
+      const audName = getAudienceName(sc);
+
+      setOrientation(
+        "Your preferred AI tool",
+        resName,
+        `A conversation outline for ${audName}`
+      );
+
+      const extraLines = [];
+      if (state.customPurpose.trim()) {
+        extraLines.push("What this resource is supposed to help someone do: " + state.customPurpose.trim());
+      }
+      if (state.customProblem.trim()) {
+        extraLines.push("What is not working about it right now: " + state.customProblem.trim());
+      }
+      if (state.audienceQuestionNote.trim()) {
+        extraLines.push("What I already know I need to learn upfront: " + state.audienceQuestionNote.trim());
+      }
+      const extraBlock = extraLines.length > 0
+        ? "\n" + extraLines.join("\n") + "\n"
+        : "";
+
+      const designPrompt = `Help me transform an existing static resource into a guided, interactive conversational experience—not just a static questionnaire.
+
+Resource I am transforming: ${resName}
+Intended audience: ${audName}${extraBlock}
+First, ask me to share or describe the resource. Help me clarify who it's for, what I want them to accomplish, and what I need to learn from them.
+
+Work with me to design an appropriate interactive flow—whether that means diagnostic routing, stress-testing their assumptions, walking through trade-offs, or capturing key details before a meaningful next step.
+
+Recommend the simplest structure for supporting this experience. Explain what can follow straightforward rules and where AI would add meaningful value.
+
+Do not build or connect anything yet. Help me design the experience first.
+
+When we finish, give me a concise, standalone summary titled "Conversation Outline" as a clean text block that I can paste back into my workshop notes.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 03</span>
+        <h1 class="step-heading">Design the conversation</h1>
+        <p>A conversation doesn’t have to be a questionnaire in disguise. Depending on your resource, it might route someone to the exact slice they need, stress-test their assumptions, or walk them through concrete trade-offs.</p>
+        <p>Open the AI tool you already use and work through the flow together:</p>
+        <ul class="editorial-list">
+          <li>What your audience needs to be asked—or challenged on—upfront.</li>
+          <li>What guidance or trade-offs they should see based on their answers.</li>
+          <li>What small set of facts you need to capture or retain.</li>
+          <li>What should happen when the conversation ends.</li>
+        </ul>
+        <p style="font-size:14.5px; color:var(--scarpa-flow);">Because this Sidecar isn’t connected to your AI tool, we’ll follow a simple four-step rhythm: copy the prompt, work through it in your AI chat, paste the summary back below, and keep it for your final plan.</p>
+
+        ${renderRhythmBar("Copy")}
+
+        <div class="prompt-slip">
+          <div class="slip-topbar">
+            <span class="slip-tag">Prompt · Design the Conversation</span>
+            <button type="button" class="slip-copy-btn" id="copyDesignBtn">Copy Prompt ↗</button>
+          </div>
+          <div class="slip-body">${escapeHtml(designPrompt)}</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="cap3Input">Paste the "Conversation Outline" your AI gives you here so it carries into your plan:</label>
+          <textarea class="editorial-textarea" id="cap3Input" placeholder="Paste the summary from your AI chat here so we can include it in your final plan...">${escapeHtml(state.capturedStep3)}</textarea>
+        </div>
+
+        <div class="callout-note">
+          <span class="callout-kicker">You should see</span>
+          Your AI ask a couple of clarifying questions about your <strong>${escapeHtml(resName)}</strong>, then lay out an interactive conversation flow tailored to <strong>${escapeHtml(audName)}</strong>.
+        </div>
+      `;
+
+      document.getElementById("copyDesignBtn").addEventListener("click", () => {
+        copyText(designPrompt, "Design prompt copied!");
+      });
+
+      document.getElementById("cap3Input").addEventListener("input", (e) => {
+        state.capturedStep3 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 4: Give Your Conversation a Home */
+    function renderStep4(container, sc) {
+      setOrientation(
+        "Your existing AI conversation",
+        "Your conversation outline",
+        "A practical folder and file layout"
+      );
+
+      const platformsList = state.selectedStorage.length > 0
+        ? state.selectedStorage.join(", ")
+        : "Google Drive (or local folders)";
+
+      const archPrompt = `Using the conversational experience we have designed, help me determine the simplest sustainable way to organize and store its information.
+
+Storage platforms I already have access to: ${platformsList}.
+
+Ask me only the additional questions necessary to understand my requirements, including who needs access, what information must be retained, privacy considerations, expected usage and maintenance.
+
+Compare my available platforms and recommend the best overall fit, the lowest ongoing cost option and the simplest option to maintain. Prefer cloud storage when appropriate, but consider local storage when my requirements support it. Identify any limitations or capabilities that need verification.
+
+Recommend a practical folder and file architecture that distinguishes reference material, original interaction records, and current working information where appropriate. Do not introduce unnecessary files, databases or tracking systems.
+
+Explain which information can be retrieved directly and which activities would benefit from AI interpretation.
+
+Provide an implementation checklist for later. Do not connect to, create or modify anything in my storage platforms during this exercise.
+
+When we finish, give me a concise summary titled "Storage & Folder Plan" (including a simple folder tree) as a clean text block that I can paste back into my workshop notes.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 04</span>
+        <h1 class="step-heading">Give your conversation a home</h1>
+        <p>A useful conversation needs access to reference information and somewhere to save what it learns. You don’t need a new subscription or database—start with the storage tools you already pay for.</p>
+
+        <div class="field-block">
+          <span class="field-question">Which storage platforms do you have access to? (Select all that apply)</span>
+          <div class="storage-grid">
+            ${STORAGE_PLATFORMS.map(plat => {
+              const isChecked = state.selectedStorage.includes(plat);
+              return `
+                <label class="check-row ${isChecked ? "checked" : ""}">
+                  <input type="checkbox" value="${escapeHtml(plat)}" ${isChecked ? "checked" : ""} />
+                  <span>${plat}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        ${renderRhythmBar("Copy")}
+
+        <div class="prompt-slip">
+          <div class="slip-topbar">
+            <span class="slip-tag">Prompt · Folder & Storage Plan</span>
+            <button type="button" class="slip-copy-btn" id="copyArchBtn">Copy Prompt ↗</button>
+          </div>
+          <div class="slip-body">${escapeHtml(archPrompt)}</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="cap4Input">Drop your AI's "Storage & Folder Plan" here:</label>
+          <textarea class="editorial-textarea" id="cap4Input" placeholder="Paste the recommended storage platform and folder layout from your AI chat here...">${escapeHtml(state.capturedStep4)}</textarea>
+        </div>
+
+        <div class="callout-note">
+          <span class="callout-kicker">You should see</span>
+          A recommended platform from <strong>${escapeHtml(platformsList)}</strong>, a clear folder structure showing where reference files and saved records live, and a checklist for setting it up later.
+        </div>
+      `;
+
+      container.querySelectorAll(".check-row input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const val = cb.value;
+          if (cb.checked) {
+            if (!state.selectedStorage.includes(val)) state.selectedStorage.push(val);
+          } else {
+            state.selectedStorage = state.selectedStorage.filter(item => item !== val);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("copyArchBtn").addEventListener("click", () => {
+        copyText(archPrompt, "Architecture prompt copied!");
+      });
+
+      document.getElementById("cap4Input").addEventListener("input", (e) => {
+        state.capturedStep4 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 5: Take Your Conversation for a Test Drive */
+    function renderStep5(container, sc) {
+      const audName = getAudienceName(sc);
+
+      setOrientation(
+        "Your existing AI conversation",
+        "Your conversation outline from Step 3",
+        "A tested conversation flow"
+      );
+
+      const testPrompt = `Using the conversational experience we just designed, simulate how it would work with a real person.
+
+Act as the guide and let me play the role of ${audName}. Ask questions naturally, adapt your guidance or challenge my assumptions based on my answers, and keep the flow lightweight—do not turn this into a heavy project tracker.
+
+When I say "End test," stop the simulation. Show me what key information was captured, what outcome was achieved, and where the experience can be simplified or improved.`;
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 05</span>
+        <h1 class="step-heading">Take your conversation for a test drive</h1>
+        <p>Before setting up folders or sharing this with anyone else, try going through the conversation as if you were <strong>${escapeHtml(audName)}</strong>. It’s the fastest way to catch when an AI starts over-complicating things or drifting into a heavy tracker.</p>
+
+        ${renderRhythmBar("Converse")}
+
+        <div class="prompt-slip">
+          <div class="slip-topbar">
+            <span class="slip-tag">Prompt · Live Role-Play Test</span>
+            <button type="button" class="slip-copy-btn" id="copyTestBtn">Copy Prompt ↗</button>
+          </div>
+          <div class="slip-body">${escapeHtml(testPrompt)}</div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-question">First-run check: After you type "End test," check what held up during your run:</span>
+          <div class="option-list">
+            ${EVAL_CHECKS.map((item, idx) => {
+              const checked = state.evalChecked[idx];
+              return `
+                <label class="check-row ${checked ? "checked" : ""}">
+                  <input type="checkbox" data-idx="${idx}" ${checked ? "checked" : ""} />
+                  <span>${item}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="cap5Input">Paste what the test captured, or type up any tweaks you want to make before saving your plan:</label>
+          <textarea class="editorial-textarea" id="cap5Input" placeholder="Paste the captured summary from your test run—or jot down what you'd trim or sharpen...">${escapeHtml(state.capturedStep5)}</textarea>
+        </div>
+
+        <div class="callout-note">
+          <span class="callout-kicker">You should see</span>
+          Your AI step into character and open the conversation—and once you type <code>End test</code>, a concise summary of what it captured and what to tighten up.
+        </div>
+      `;
+
+      document.getElementById("copyTestBtn").addEventListener("click", () => {
+        copyText(testPrompt, "Testing prompt copied!");
+      });
+
+      container.querySelectorAll(".check-row input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = Number(cb.dataset.idx);
+          state.evalChecked[idx] = cb.checked;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("cap5Input").addEventListener("input", (e) => {
+        state.capturedStep5 = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 6: Use AI for Thinking, Not Everything */
+    function renderStep6(container, sc) {
+      const resName = getResourceName(sc);
+
+      setOrientation(
+        "This Sidecar",
+        "What your test run captured",
+        "Clear rules and expected AI outputs"
+      );
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 06</span>
+        <h1 class="step-heading">Use AI for thinking, not everything</h1>
+        <p>The goal isn’t building a heavy project management system—it’s building an interactive version of your <strong>${escapeHtml(resName)}</strong> that remembers what matters.</p>
+
+        <div class="contrast-columns">
+          <div>
+            <span class="contrast-col-label">Summarizing the same file over and over</span>
+            <p style="font-size:14.5px; color:var(--scarpa-flow); margin:0;">Every question forces AI to re-read the entire guide or spreadsheet from top to bottom—repeating work, burning usage limits, and losing track of what was already decided.</p>
+          </div>
+          <div>
+            <span class="contrast-col-label">Interactive flow + structured records</span>
+            <p style="font-size:14.5px; margin:0;">Saved answers, completion status, and key dates live in your folders where they can be looked up directly. AI only runs when new answers need interpreting.</p>
+          </div>
+        </div>
+
+        <span class="eyebrow-label">What’s worth retaining from your resource</span>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Original resource</th>
+                <th>What might be worth retaining</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Downloadable lead magnet</td>
+                <td>Prospect's needs, interests, blind spots and readiness</td>
+              </tr>
+              <tr>
+                <td>Client onboarding packet</td>
+                <td>Answers, missing information and outstanding requirements</td>
+              </tr>
+              <tr>
+                <td>Educational guide</td>
+                <td>Knowledge gaps, trade-offs explored and tailored next steps</td>
+              </tr>
+              <tr>
+                <td>Internal SOP</td>
+                <td>Completion, exceptions and escalations</td>
+              </tr>
+              <tr>
+                <td>Workshop handout</td>
+                <td>Learning preferences, decisions and personal action plan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <span class="eyebrow-label">Where to draw the line</span>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>No AI call required</th>
+                <th>AI adds value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Retrieve requirements</td>
+                <td>Interpret user answers</td>
+              </tr>
+              <tr>
+                <td>Display completion status</td>
+                <td>Identify missing information or blind spots</td>
+              </tr>
+              <tr>
+                <td>Show known deadlines</td>
+                <td>Personalize guidance and trade-offs</td>
+              </tr>
+              <tr>
+                <td>Retrieve saved records</td>
+                <td>Summarize conversations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="field-block">
+          <label class="field-question" for="aiOutcomeInput">When AI runs in this conversation, what output or outcome do you expect it to produce?</label>
+          <textarea class="editorial-textarea compact" id="aiOutcomeInput" placeholder="${escapeHtml(sc.aiOutcomePlaceholder)}">${escapeHtml(state.aiExpectedOutcome)}</textarea>
+        </div>
+
+        <div class="callout-note">
+          <span class="callout-kicker">Here’s what we’ve established</span>
+          Your storage setup handles routine lookups directly, and AI is saved for interpreting new answers and producing clear, tailored outputs.
+        </div>
+      `;
+
+      document.getElementById("aiOutcomeInput").addEventListener("input", (e) => {
+        state.aiExpectedOutcome = e.target.value;
+        saveState();
+      });
+    }
+
+    /* STEP 7: Take Your Conversation Into the Real World */
+    function renderStep7(container, sc) {
+      const resName = getResourceName(sc);
+      const audName = getAudienceName(sc);
+      const purposeText = getPurposeText(sc);
+      const problemText = getProblemText(sc);
+      const primaryStorage = state.selectedStorage[0] || "Google Drive";
+      const fileExt = state.exportFormat === "md" ? ".md" : ".docx";
+
+      setOrientation(
+        "This Sidecar",
+        "Your tested conversation and folder plan",
+        "Your personalized implementation plan"
+      );
+
+      const expSummary = state.capturedStep3.trim() ||
+        "Welcome " + audName + ", establish what they need right now, surface blind spots or missing items, guide them through tailored steps, and finish with a clear next-step checklist.";
+
+      const defaultTree = [
+        "📁 " + sc.sampleFolderRoot,
+        "├── 📁 Reference Library",
+        "│   ├── Source Guide" + fileExt,
+        "│   └── Requirements & Rules" + fileExt,
+        "├── 📁 Experience Instructions",
+        "│   └── Conversation Instructions" + fileExt,
+        "├── 📁 Interaction Records",
+        "│   └── Conversation Summaries",
+        "└── 📁 Working Records",
+        "    └── " + sc.sampleWorkingFile
+      ].join("\n");
+
+      const archSummary = state.capturedStep4.trim();
+      const testedInstructions = state.capturedStep5.trim() ||
+        "Reusable conversation flow generated and tested during the workshop for " + resName + " (" + audName + ").";
+
+      const expectedAiOutput = state.aiExpectedOutcome.trim() ||
+        sc.aiOutcomePlaceholder.replace(/^e\.g\.,\s*/i, "");
+
+      const downloadBtnLabel = state.exportFormat === "doc"
+        ? "Download Word File (.doc)"
+        : state.exportFormat === "md"
+          ? "Download Markdown (.md)"
+          : "Download Plain Text (.txt)";
+
+      container.innerHTML = `
+        <span class="chapter-num">Step 07</span>
+        <h1 class="step-heading">Take your conversation into the real world</h1>
+        <p>You took a static <strong>${escapeHtml(resName)}</strong>, outlined an interactive version for <strong>${escapeHtml(audName)}</strong>, chose where its information should live, and tested how it feels.</p>
+        <p style="font-size:14.5px; color:var(--scarpa-flow);">You’re leaving with both your personalized plan below and a repeatable 7-step playbook inside your download so you can run this again on your next resource.</p>
+
+        <div class="field-block">
+          <span class="field-question">Which file format do you prefer for your saved plan and reference docs?</span>
+          <div class="format-picker">
+            <button type="button" class="fmt-choice ${state.exportFormat === "doc" ? "active" : ""}" data-fmt="doc">Word (.doc)</button>
+            <button type="button" class="fmt-choice ${state.exportFormat === "md" ? "active" : ""}" data-fmt="md">Markdown (.md)</button>
+            <button type="button" class="fmt-choice ${state.exportFormat === "other" ? "active" : ""}" data-fmt="other">Other (.txt)</button>
+          </div>
+        </div>
+
+        <article class="plan-sheet" id="blueprintArtifact">
+          <div class="bp-header">
+            <div class="bp-kicker">Nobody Reads</div>
+            <div class="bp-sub">My Conversational Experience Plan</div>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">01 / My opportunity</div>
+            <p><strong>Original resource:</strong> ${escapeHtml(resName)}</p>
+            <p><strong>Intended audience:</strong> ${escapeHtml(audName)}</p>
+            <p><strong>Current problem:</strong> ${escapeHtml(problemText)}</p>
+            <p><strong>Desired outcome:</strong> ${escapeHtml(purposeText)}</p>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">02 / My conversational experience</div>
+            <p style="white-space:pre-wrap;">${escapeHtml(expSummary)}</p>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">03 / My information architecture</div>
+            <p><strong>Available platforms:</strong> ${escapeHtml(state.selectedStorage.join(", ") || "Google Drive")} (Primary: ${escapeHtml(primaryStorage)})</p>
+            ${archSummary
+              ? `<p style="white-space:pre-wrap; margin-top:6px;">${escapeHtml(archSummary)}</p>`
+              : `<div class="tree-block">${escapeHtml(defaultTree)}</div>`
+            }
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">04 / What I need to retain</div>
+            <p>${escapeHtml(sc.retainFocus)}</p>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">05 / When to use AI & expected outputs</div>
+            <p><strong>Expected output when AI runs:</strong> ${escapeHtml(expectedAiOutput)}</p>
+            <div class="table-wrap" style="margin:6px 0 0;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>No AI call required</th>
+                    <th>AI adds value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Retrieve requirements</td>
+                    <td>Interpret user answers</td>
+                  </tr>
+                  <tr>
+                    <td>Display completion status</td>
+                    <td>Identify missing information or blind spots</td>
+                  </tr>
+                  <tr>
+                    <td>Show known deadlines</td>
+                    <td>Personalize guidance and trade-offs</td>
+                  </tr>
+                  <tr>
+                    <td>Retrieve saved records</td>
+                    <td>Summarize conversations</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">06 / My tested conversation instructions & tweaks</div>
+            <p style="white-space:pre-wrap;">${escapeHtml(testedInstructions)}</p>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">07 / My next steps</div>
+            <ul class="editorial-list" style="margin-bottom:0;">
+              <li>Create the recommended folder structure.</li>
+              <li>Prepare the reference materials.</li>
+              <li>Save the conversation instructions.</li>
+              <li>Configure appropriate access and permissions.</li>
+              <li>Select an appropriate delivery method.</li>
+              <li>Test with a real user before deploying broadly.</li>
+            </ul>
+          </div>
+
+          <div class="bp-sec">
+            <div class="bp-sec-title">Bonus / How to run this again (Steps 01–07)</div>
+            <ul class="editorial-list" style="margin-bottom:0;">
+              <li><strong>01 / Pick your readable:</strong> Name one static guide, form, or SOP people skip—and who it's for.</li>
+              <li><strong>02 / Identify 2–3 upfront questions:</strong> Decide what you need to learn before deciding what information to show.</li>
+              <li><strong>03 / Outline the conversation:</strong> Map the questions, tailored guidance, blind-spot checks, and next step in your AI tool.</li>
+              <li><strong>04 / Give it a home:</strong> Separate reference files, conversation instructions, and saved working records in your existing storage.</li>
+              <li><strong>05 / Test drive it:</strong> Role-play as the user, check that it stays focused, and type <code>End test</code> to review what it captured.</li>
+              <li><strong>06 / Draw the AI line:</strong> Let your folders handle routine lookups; reserve AI for interpreting answers and personalizing guidance.</li>
+              <li><strong>07 / Ship small:</strong> Build the folder structure, save the instructions, and test with one real person before rolling it out broadly.</li>
+            </ul>
+          </div>
+
+          <div class="bp-footer">Created with RJ’s Interactive Workshop Sidecar · AIICON 2027 · Visit <a href="https://rjlewis.me" target="_blank" rel="noopener noreferrer">rjlewis.me</a> for more.</div>
+        </article>
+
+        <div class="cta-pair">
+          <button type="button" class="primary-cta" id="downloadPlanBtn">${downloadBtnLabel}</button>
+          <button type="button" class="secondary-cta" id="copyBpBtn">Copy Plan Text</button>
+        </div>
+      `;
+
+      container.querySelectorAll(".fmt-choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.exportFormat = btn.dataset.fmt;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("copyBpBtn").addEventListener("click", () => {
+        copyText(buildBlueprintMarkdown(), "Plan copied to clipboard!");
+      });
+
+      document.getElementById("downloadPlanBtn").addEventListener("click", () => {
+        downloadSelectedFormat();
+      });
+    }
+
+    function downloadSelectedFormat() {
+      const md = buildBlueprintMarkdown();
+      let blob;
+      let filename;
+
+      if (state.exportFormat === "doc") {
+        const artifactHtml = document.getElementById("blueprintArtifact").innerHTML;
+        const wordDoc = [
+          "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>",
+          "<head><meta charset='utf-8'><title>Nobody Reads Plan</title>",
+          "<style>body{font-family:Calibri,Arial,sans-serif;color:#09154d;line-height:1.5;} h1,h2,h3{color:#09154d;} table{border-collapse:collapse;width:100%;} th,td{border:1px solid #bcb9d0;padding:6px 8px;text-align:left;} pre{background:#f5f5f5;padding:8px;} a{color:#09154d;}</style>",
+          "</head><body>" + artifactHtml + "</body></html>"
+        ].join("");
+        blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), wordDoc], { type: "application/msword;charset=utf-8" });
+        filename = "nobody-reads-plan.doc";
+      } else if (state.exportFormat === "md") {
+        blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        filename = "nobody-reads-plan.md";
+      } else {
+        blob = new Blob([md.replace(/[#*`]/g, "")], { type: "text/plain;charset=utf-8" });
+        filename = "nobody-reads-plan.txt";
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded " + filename);
+    }
+
+    function buildBlueprintMarkdown() {
+      const sc = getScenario();
+      const resName = getResourceName(sc);
+      const audName = getAudienceName(sc);
+      const purposeText = getPurposeText(sc);
+      const problemText = getProblemText(sc);
+      const primaryStorage = state.selectedStorage[0] || "Google Drive";
+      const fileExt = state.exportFormat === "md" ? ".md" : ".docx";
+
+      const expSummary = state.capturedStep3.trim() ||
+        "Welcome " + audName + ", establish what they need right now, surface blind spots or missing items, guide them through tailored steps, and finish with a clear next-step checklist.";
+
+      const archSummary = state.capturedStep4.trim() || [
+        "Recommended platform: " + primaryStorage,
+        "- Reference Library (Source Guide" + fileExt + ", Requirements & Rules" + fileExt + ")",
+        "- Experience Instructions (Conversation Instructions" + fileExt + ")",
+        "- Interaction Records (Conversation Summaries)",
+        "- Working Records (" + sc.sampleWorkingFile + ")"
+      ].join("\n");
+
+      const testedInstructions = state.capturedStep5.trim() ||
+        "Reusable conversation flow generated and tested during the workshop for " + resName + " (" + audName + ").";
+
+      const expectedAiOutput = state.aiExpectedOutcome.trim() ||
+        sc.aiOutcomePlaceholder.replace(/^e\.g\.,\s*/i, "");
+
+      return [
+        "# Nobody Reads — My Conversational Experience Plan",
+        "",
+        "## 01 / My opportunity",
+        "- **Original resource:** " + resName,
+        "- **Intended audience:** " + audName,
+        "- **Current problem:** " + problemText,
+        "- **Desired outcome:** " + purposeText,
+        "",
+        "## 02 / My conversational experience",
+        expSummary,
+        "",
+        "## 03 / My information architecture",
+        "- **Available platforms:** " + (state.selectedStorage.join(", ") || "Google Drive"),
+        archSummary,
+        "",
+        "## 04 / What I need to retain",
+        sc.retainFocus,
+        "",
+        "## 05 / When to use AI & expected outputs",
+        "- **Expected output when AI runs:** " + expectedAiOutput,
+        "- **No AI call required:** Retrieve requirements, Display completion status, Show known deadlines, Retrieve saved records",
+        "- **AI adds value:** Interpret user answers, Identify missing information or blind spots, Personalize guidance and trade-offs, Summarize conversations",
+        "",
+        "## 06 / My tested conversation instructions & tweaks",
+        testedInstructions,
+        "",
+        "## 07 / My next steps",
+        "- [ ] Create the recommended folder structure.",
+        "- [ ] Prepare the reference materials.",
+        "- [ ] Save the conversation instructions.",
+        "- [ ] Configure appropriate access and permissions.",
+        "- [ ] Select an appropriate delivery method.",
+        "- [ ] Test with a real user before deploying broadly.",
+        "",
+        "## Bonus / How to run this again (Steps 01–07)",
+        "- **01 / Pick your readable:** Name one static guide, form, or SOP people skip—and who it's for.",
+        "- **02 / Identify 2–3 upfront questions:** Decide what you need to learn before deciding what information to show.",
+        "- **03 / Outline the conversation:** Map the questions, tailored guidance, blind-spot checks, and next step in your AI tool.",
+        "- **04 / Give it a home:** Separate reference files, conversation instructions, and saved working records in your existing storage.",
+        "- **05 / Test drive it:** Role-play as the user, check that it stays focused, and type `End test` to review what it captured.",
+        "- **06 / Draw the AI line:** Let your folders handle routine lookups; reserve AI for interpreting answers and personalizing guidance.",
+        "- **07 / Ship small:** Build the folder structure, save the instructions, and test with one real person before rolling it out broadly.",
+        "",
+        "---",
+        "Created with Sidecar · AIICON 2027 · https://rjlewis.me"
+      ].join("\n");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
